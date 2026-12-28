@@ -1,0 +1,17 @@
+{
+  "sig.brand": "Teknesyum",
+  "sig.brandTitle": "打开 Teknesyum 的 GitHub 主页",
+  "sig.support": "请我喝杯咖啡",
+  "sig.supportTitle": "点击支持这个项目",
+  "update.label": "更新",
+  "update.download": "发现新版本，点击下载",
+  "update.install": "下载完成，点击安装",
+  "update.current": "已是最新版本",
+  "update.check": "检查更新",
+  "update.confirmSetting": "更新前询问",
+  "update.error": "无法检查更新",
+  "sync.synced": "已同步",
+  "sync.offline": "离线",
+  "sync.now": "立即同步",
+  "app.title": "应用名称"
+}

@@ -108,7 +108,7 @@ public sealed class ContextMenuCleaner
                     HideVerbEverywhere(key);
                 }
 
-                actions.Add($"Sağ menüden gizlendi (tüm dosyalarda): {item.Label}");
+                actions.Add(UiLanguage.Pick($"Sağ menüden gizlendi (tüm dosyalarda): {item.Label}", $"已在所有文件的右键菜单中隐藏：{item.Label}"));
                 continue;
             }
 
@@ -122,7 +122,7 @@ public sealed class ContextMenuCleaner
                 HideStatic(key, extensions);
             }
 
-            actions.Add($"Sağ menüden gizlendi (yalnız {string.Join(", ", extensions)}): {item.Label}");
+            actions.Add(UiLanguage.Pick($"Sağ menüden gizlendi (yalnız {string.Join(", ", extensions)}): {item.Label}", $"已在右键菜单中隐藏（仅限 {string.Join(", ", extensions)}）：{item.Label}"));
         }
 
         var wanted = items
@@ -148,13 +148,13 @@ public sealed class ContextMenuCleaner
 
         foreach (var item in items.Where(i => i.Method == MenuHideMethod.Blocked && desired.Contains(i.Id)))
         {
-            var scope = item.Extensions is null ? "tüm dosyalarda" : "yalnız " + string.Join(", ", item.Extensions);
-            actions.Add($"Sağ menüden gizlendi ({scope}): {item.Label}");
+            var scope = item.Extensions is null ? UiLanguage.Pick("tüm dosyalarda", "所有文件") : UiLanguage.Pick("yalnız ", "仅限 ") + string.Join(", ", item.Extensions);
+            actions.Add(UiLanguage.Pick($"Sağ menüden gizlendi ({scope}): {item.Label}", $"已在右键菜单中隐藏（{scope}）：{item.Label}"));
         }
 
         if (changed)
         {
-            actions.Add("Engellenen menü eklentileri değişti; Explorer yeniden başlayınca görünür.");
+            actions.Add(UiLanguage.Pick("Engellenen menü eklentileri değişti; Explorer yeniden başlayınca görünür.", "已更改隐藏的菜单扩展，重启文件资源管理器后生效。"));
         }
 
         return new MenuCleanupResult { Actions = actions, ExplorerRestartNeeded = changed };
@@ -167,7 +167,7 @@ public sealed class ContextMenuCleaner
         var restored = RevertAppliesTo() + RevertVerbs();
         if (restored > 0)
         {
-            actions.Add($"Sağ menüde gizlenen {restored} öğe geri getirildi.");
+            actions.Add(UiLanguage.Pick($"Sağ menüde gizlenen {restored} öğe geri getirildi.", $"已恢复右键菜单中隐藏的 {restored} 项。"));
         }
 
         var changed = false;
@@ -179,7 +179,7 @@ public sealed class ContextMenuCleaner
 
         if (changed)
         {
-            actions.Add("Runly'nin engellediği menü eklentileri serbest bırakıldı; Explorer yeniden başlayınca görünür.");
+            actions.Add(UiLanguage.Pick("Runly'nin engellediği menü eklentileri serbest bırakıldı; Explorer yeniden başlayınca görünür.", "Runly 已解除对菜单扩展的限制，重启文件资源管理器后生效。"));
         }
 
         _registry.DeleteKeyTree(RegistryRoot.CurrentUser, LedgerKey);

@@ -404,7 +404,7 @@ internal sealed class ContextMenuDialog : NeonForm
         }
         catch (Exception ex) when (ex is Win32Exception or FileNotFoundException or InvalidOperationException)
         {
-            NeonMessageBox.Show(null, $"'{target}' açılamadı: {ex.Message}", Strings.Get("menu.title"),
+            NeonMessageBox.Show(null, Strings.Get("menu.openFailed").Replace("{target}", target, StringComparison.Ordinal).Replace("{error}", ex.Message, StringComparison.Ordinal), Strings.Get("menu.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

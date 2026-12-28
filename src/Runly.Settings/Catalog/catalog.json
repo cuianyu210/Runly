@@ -4,7 +4,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "JavaScript betiği",
-                            "en":  "JavaScript script"
+                            "en":  "JavaScript script",
+                            "zh":  "JavaScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -14,7 +15,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "Windows üzerinde çift tıklanan bir JavaScript dosyası tarayıcıda değil, wscript.exe ile ve sizin tam yetkilerinizle çalışır. Tarayıcı içinde çalışan JavaScript'in aksine dosyalarınıza ve sisteminize erişebilir.",
-                         "en":  "On Windows a double-clicked JavaScript file runs through wscript.exe rather than in a browser, with your full privileges. Unlike JavaScript inside a browser, it can reach your files and your system."
+                         "en":  "On Windows a double-clicked JavaScript file runs through wscript.exe rather than in a browser, with your full privileges. Unlike JavaScript inside a browser, it can reach your files and your system.",
+                         "zh":  "在 Windows 中双击 JavaScript 文件时，脚本会通过 wscript.exe 运行，而不是在浏览器中运行。它拥有当前用户的全部权限，可以访问您的文件和系统。"
                      }
     },
     {
@@ -22,7 +24,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "MJS betiği",
-                            "en":  "MJS script"
+                            "en":  "MJS script",
+                            "zh":  "JavaScript 模块（MJS）"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -36,7 +39,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "CJS betiği",
-                            "en":  "CJS script"
+                            "en":  "CJS script",
+                            "zh":  "CommonJS 模块（CJS）"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -50,7 +54,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "TS betiği",
-                            "en":  "TS script"
+                            "en":  "TS script",
+                            "zh":  "TypeScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -64,7 +69,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PowerShell betiği",
-                            "en":  "PowerShell script"
+                            "en":  "PowerShell script",
+                            "zh":  "PowerShell 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -74,7 +80,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "PowerShell betikleri powershell.exe ile çalışır. Çalıştırma ilkesi bir ölçüde korur, ancak bu koruma kolayca atlatılabilir. Betiği çalıştırmadan önce içeriğini gözden geçirin.",
-                         "en":  "PowerShell scripts run through powershell.exe. The execution policy protects them in part, but that protection can be bypassed easily. Review the contents of the script before you run it."
+                         "en":  "PowerShell scripts run through powershell.exe. The execution policy protects them in part, but that protection can be bypassed easily. Review the contents of the script before you run it.",
+                         "zh":  "PowerShell 脚本通过 powershell.exe 运行。执行策略能提供一定保护，但很容易被绕过。运行前，请先检查脚本内容。"
                      }
     },
     {
@@ -82,7 +89,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "Python betiği",
-                            "en":  "Python script"
+                            "en":  "Python script",
+                            "zh":  "Python 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -96,7 +104,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PYW betiği",
-                            "en":  "PYW script"
+                            "en":  "PYW script",
+                            "zh":  "Python 窗口脚本（PYW）"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -110,7 +119,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "RB betiği",
-                            "en":  "RB script"
+                            "en":  "RB script",
+                            "zh":  "Ruby 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -124,7 +134,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PL betiği",
-                            "en":  "PL script"
+                            "en":  "PL script",
+                            "zh":  "Perl 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -138,7 +149,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "LUA betiği",
-                            "en":  "LUA script"
+                            "en":  "LUA script",
+                            "zh":  "Lua 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -152,7 +164,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PHP betiği",
-                            "en":  "PHP script"
+                            "en":  "PHP script",
+                            "zh":  "PHP 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -166,7 +179,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "SH betiği",
-                            "en":  "SH script"
+                            "en":  "SH script",
+                            "zh":  "Shell 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -180,7 +194,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "R betiği",
-                            "en":  "R script"
+                            "en":  "R script",
+                            "zh":  "R 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -194,7 +209,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "JAR betiği",
-                            "en":  "JAR script"
+                            "en":  "JAR script",
+                            "zh":  "Java 归档文件（JAR）"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -204,7 +220,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "JAR dosyaları kurulu bir Java çalışma ortamının javaw.exe dosyasıyla çalışır ve çoğunlukla meşru uygulamalar olarak dağıtılır. Yine de kaynağını bildiğiniz dosyaları tercih edin.",
-                         "en":  "JAR files run through javaw.exe from an installed Java runtime and are usually distributed as legitimate applications. Even so, prefer files whose source you know."
+                         "en":  "JAR files run through javaw.exe from an installed Java runtime and are usually distributed as legitimate applications. Even so, prefer files whose source you know.",
+                         "zh":  "JAR 文件通过已安装的 Java 运行环境中的 javaw.exe 运行，通常用于分发正规应用。即便如此，也应优先使用来源明确的文件。"
                      }
     },
     {
@@ -212,7 +229,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "BASH betiği",
-                            "en":  "BASH script"
+                            "en":  "BASH script",
+                            "zh":  "BASH 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -226,7 +244,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "ZSH betiği",
-                            "en":  "ZSH script"
+                            "en":  "ZSH script",
+                            "zh":  "ZSH 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -240,7 +259,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "FISH betiği",
-                            "en":  "FISH script"
+                            "en":  "FISH script",
+                            "zh":  "FISH 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -254,7 +274,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "TCL betiği",
-                            "en":  "TCL script"
+                            "en":  "TCL script",
+                            "zh":  "TCL 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -268,7 +289,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "AWK betiği",
-                            "en":  "AWK script"
+                            "en":  "AWK script",
+                            "zh":  "AWK 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -282,7 +304,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PSM1 betiği",
-                            "en":  "PSM1 script"
+                            "en":  "PSM1 script",
+                            "zh":  "PowerShell 脚本模块"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -296,7 +319,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "PSD1 betiği",
-                            "en":  "PSD1 script"
+                            "en":  "PSD1 script",
+                            "zh":  "PowerShell 数据文件"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -310,7 +334,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "VBS betiği",
-                            "en":  "VBS script"
+                            "en":  "VBS script",
+                            "zh":  "VBScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -320,7 +345,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "VBS dosyaları wscript.exe ile çalışır ve dosyalarınıza tam olarak erişebilir. E-posta ekleri ve indirmeler yoluyla yayılan zararlı yazılımların bilinen bir taşıyıcısıdır.",
-                         "en":  "VBS files run through wscript.exe with full access to your files. They are a well-known carrier for malware spread by email attachments and downloads."
+                         "en":  "VBS files run through wscript.exe with full access to your files. They are a well-known carrier for malware spread by email attachments and downloads.",
+                         "zh":  "VBS 文件通过 wscript.exe 运行，可以完全访问您的文件。恶意软件常借助这类文件，通过邮件附件和下载内容传播。"
                      }
     },
     {
@@ -328,7 +354,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "WSF betiği",
-                            "en":  "WSF script"
+                            "en":  "WSF script",
+                            "zh":  "WSF 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -338,7 +365,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "WSF dosyaları wscript.exe ile çalışır ve tek dosyada birden fazla betik dilini barındırabilir. E-posta ekleri ve indirmeler yoluyla yayılan zararlı yazılımlarda sıkça kullanılır.",
-                         "en":  "WSF files run through wscript.exe and can combine several scripting languages in one file. They are frequently used by malware spread through email attachments and downloads."
+                         "en":  "WSF files run through wscript.exe and can combine several scripting languages in one file. They are frequently used by malware spread through email attachments and downloads.",
+                         "zh":  "WSF 文件通过 wscript.exe 运行，可在同一文件中组合多种脚本语言。恶意软件常使用这类文件，通过邮件附件和下载内容传播。"
                      }
     },
     {
@@ -346,7 +374,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "WSH betiği",
-                            "en":  "WSH script"
+                            "en":  "WSH script",
+                            "zh":  "Windows 脚本宿主设置"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -356,7 +385,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "WSH dosyası bir Windows Script Host ayar dosyasıdır; wscript.exe onu okur ve gösterdiği betiği kendi ayarlarıyla çalıştırır. Betik sizin yetkilerinizle çalışır.",
-                         "en":  "A WSH file is a Windows Script Host settings file; wscript.exe reads it and runs the script it points to with those settings. The script runs with your privileges."
+                         "en":  "A WSH file is a Windows Script Host settings file; wscript.exe reads it and runs the script it points to with those settings. The script runs with your privileges.",
+                         "zh":  "WSH 文件是 Windows Script Host 的设置文件。wscript.exe 会读取这些设置，并按设置运行其中指定的脚本。该脚本拥有当前用户的权限。"
                      }
     },
     {
@@ -364,7 +394,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "Kodlanmış VBScript betiği",
-                            "en":  "Encoded VBScript script"
+                            "en":  "Encoded VBScript script",
+                            "zh":  "编码的 VBScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -374,7 +405,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "VBE dosyaları wscript.exe ile çalışır ve dosyalarınıza tam olarak erişebilir. İçeriği kodlanmış olduğu için açıp okuyarak ne yaptığını anlayamazsınız.",
-                         "en":  "VBE files run through wscript.exe with full access to your files. Their contents are encoded, so you cannot read the file to see what it does."
+                         "en":  "VBE files run through wscript.exe with full access to your files. Their contents are encoded, so you cannot read the file to see what it does.",
+                         "zh":  "VBE 文件通过 wscript.exe 运行，可以完全访问您的文件。文件内容经过编码，无法直接查看它会执行哪些操作。"
                      }
     },
     {
@@ -382,7 +414,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "Kodlanmış JScript betiği",
-                            "en":  "Encoded JScript script"
+                            "en":  "Encoded JScript script",
+                            "zh":  "编码的 JScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -392,7 +425,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "JSE dosyaları wscript.exe ile çalışır ve dosyalarınıza tam olarak erişebilir. İçeriği kodlanmış olduğu için açıp okuyarak ne yaptığını anlayamazsınız.",
-                         "en":  "JSE files run through wscript.exe with full access to your files. Their contents are encoded, so you cannot read the file to see what it does."
+                         "en":  "JSE files run through wscript.exe with full access to your files. Their contents are encoded, so you cannot read the file to see what it does.",
+                         "zh":  "JSE 文件通过 wscript.exe 运行，可以完全访问您的文件。文件内容经过编码，无法直接查看它会执行哪些操作。"
                      }
     },
     {
@@ -400,7 +434,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "Windows betik bileşeni",
-                            "en":  "Windows script component"
+                            "en":  "Windows script component",
+                            "zh":  "Windows 脚本组件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -410,7 +445,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "WSC dosyasına çift tıklandığında Windows onu notepad.exe ile açar; içindeki betiği çalıştıran fiil regsvr32.exe ve scrobj.dll'dir. Çalıştırıldığında sizin yetkilerinizle çalışır.",
-                         "en":  "Double-clicking a WSC file opens it in notepad.exe; the verb that actually runs the script inside is regsvr32.exe with scrobj.dll. When it runs, it runs with your privileges."
+                         "en":  "Double-clicking a WSC file opens it in notepad.exe; the verb that actually runs the script inside is regsvr32.exe with scrobj.dll. When it runs, it runs with your privileges.",
+                         "zh":  "双击 WSC 文件会在 notepad.exe 中打开它；真正执行其中脚本的是 regsvr32.exe，它会使用 scrobj.dll。脚本运行时拥有当前用户的权限。"
                      }
     },
     {
@@ -418,7 +454,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "Derlenmiş HTML yardım dosyası",
-                            "en":  "Compiled HTML help file"
+                            "en":  "Compiled HTML help file",
+                            "zh":  "编译的 HTML 帮助文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -428,7 +465,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "CHM dosyaları hh.exe ile açılır. Yardım sayfası gibi görünseler de içlerinde betik barındırabilir ve bu betik sizin yetkilerinizle çalışır.",
-                         "en":  "CHM files open through hh.exe. They look like help pages but can carry script inside, and that script runs with your privileges."
+                         "en":  "CHM files open through hh.exe. They look like help pages but can carry script inside, and that script runs with your privileges.",
+                         "zh":  "CHM 文件通过 hh.exe 打开。它看起来是帮助页面，但其中可能包含脚本，而脚本拥有当前用户的权限。"
                      }
     },
     {
@@ -436,7 +474,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "HTA betiği",
-                            "en":  "HTA script"
+                            "en":  "HTA script",
+                            "zh":  "HTML 应用程序（HTA）"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -446,7 +485,8 @@
         "blocked":  false,
         "riskNote":  {
                          "tr":  "HTA dosyaları mshta.exe ile, tarayıcı korumaları olmadan ve doğrudan sizin yetkilerinizle çalışır. Yalnızca kaynağına güvendiğiniz dosyaları açın.",
-                         "en":  "HTA files run through mshta.exe with your full user privileges and none of the browser's protections. Only open files from a source you trust."
+                         "en":  "HTA files run through mshta.exe with your full user privileges and none of the browser's protections. Only open files from a source you trust.",
+                         "zh":  "HTA 文件通过 mshta.exe 运行，拥有当前用户的全部权限，且不受浏览器安全机制保护。请仅打开来自可信来源的文件。"
                      }
     },
     {
@@ -454,7 +494,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "GROOVY betiği",
-                            "en":  "GROOVY script"
+                            "en":  "GROOVY script",
+                            "zh":  "GROOVY 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -468,7 +509,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "KTS betiği",
-                            "en":  "KTS script"
+                            "en":  "KTS script",
+                            "zh":  "Kotlin 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -482,7 +524,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "DART betiği",
-                            "en":  "DART script"
+                            "en":  "DART script",
+                            "zh":  "DART 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -496,7 +539,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "COFFEE betiği",
-                            "en":  "COFFEE script"
+                            "en":  "COFFEE script",
+                            "zh":  "CoffeeScript 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -510,7 +554,8 @@
         "category":  "scripts",
         "displayName":  {
                             "tr":  "EXS betiği",
-                            "en":  "EXS script"
+                            "en":  "EXS script",
+                            "zh":  "Elixir 脚本"
                         },
         "defaultKind":  "Run",
         "suggestedApps":  [
@@ -524,7 +569,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CS kaynak kodu",
-                            "en":  "CS source code"
+                            "en":  "CS source code",
+                            "zh":  "C# 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -539,7 +585,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CSX kaynak kodu",
-                            "en":  "CSX source code"
+                            "en":  "CSX source code",
+                            "zh":  "C# 脚本"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -554,7 +601,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "VB kaynak kodu",
-                            "en":  "VB source code"
+                            "en":  "VB source code",
+                            "zh":  "Visual Basic 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -569,7 +617,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "FS kaynak kodu",
-                            "en":  "FS source code"
+                            "en":  "FS source code",
+                            "zh":  "F# 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -584,7 +633,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "FSX kaynak kodu",
-                            "en":  "FSX source code"
+                            "en":  "FSX source code",
+                            "zh":  "F# 脚本"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -599,7 +649,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CPP kaynak kodu",
-                            "en":  "CPP source code"
+                            "en":  "CPP source code",
+                            "zh":  "C++ 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -614,7 +665,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CC kaynak kodu",
-                            "en":  "CC source code"
+                            "en":  "CC source code",
+                            "zh":  "C++ 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -629,7 +681,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CXX kaynak kodu",
-                            "en":  "CXX source code"
+                            "en":  "CXX source code",
+                            "zh":  "C++ 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -644,7 +697,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "C kaynak kodu",
-                            "en":  "C source code"
+                            "en":  "C source code",
+                            "zh":  "C 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -659,7 +713,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "H kaynak kodu",
-                            "en":  "H source code"
+                            "en":  "H source code",
+                            "zh":  "C/C++ 头文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -674,7 +729,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "HPP kaynak kodu",
-                            "en":  "HPP source code"
+                            "en":  "HPP source code",
+                            "zh":  "C++ 头文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -689,7 +745,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "HXX kaynak kodu",
-                            "en":  "HXX source code"
+                            "en":  "HXX source code",
+                            "zh":  "C++ 头文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -704,7 +761,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "JAVA kaynak kodu",
-                            "en":  "JAVA source code"
+                            "en":  "JAVA source code",
+                            "zh":  "Java 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -719,7 +777,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "KT kaynak kodu",
-                            "en":  "KT source code"
+                            "en":  "KT source code",
+                            "zh":  "Kotlin 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -734,7 +793,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "KTSCRIPT kaynak kodu",
-                            "en":  "KTSCRIPT source code"
+                            "en":  "KTSCRIPT source code",
+                            "zh":  "KTSCRIPT 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -749,7 +809,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "GO kaynak kodu",
-                            "en":  "GO source code"
+                            "en":  "GO source code",
+                            "zh":  "Go 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -764,7 +825,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "RS kaynak kodu",
-                            "en":  "RS source code"
+                            "en":  "RS source code",
+                            "zh":  "Rust 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -779,7 +841,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "SWIFT kaynak kodu",
-                            "en":  "SWIFT source code"
+                            "en":  "SWIFT source code",
+                            "zh":  "Swift 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -794,7 +857,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "SCALA kaynak kodu",
-                            "en":  "SCALA source code"
+                            "en":  "SCALA source code",
+                            "zh":  "SCALA 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -809,7 +873,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CLJ kaynak kodu",
-                            "en":  "CLJ source code"
+                            "en":  "CLJ source code",
+                            "zh":  "CLJ 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -824,7 +889,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "CLJS kaynak kodu",
-                            "en":  "CLJS source code"
+                            "en":  "CLJS source code",
+                            "zh":  "CLJS 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -839,7 +905,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "HS kaynak kodu",
-                            "en":  "HS source code"
+                            "en":  "HS source code",
+                            "zh":  "Haskell 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -854,7 +921,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "LHS kaynak kodu",
-                            "en":  "LHS source code"
+                            "en":  "LHS source code",
+                            "zh":  "LHS 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -869,7 +937,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "ERL kaynak kodu",
-                            "en":  "ERL source code"
+                            "en":  "ERL source code",
+                            "zh":  "ERL 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -884,7 +953,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "HRL kaynak kodu",
-                            "en":  "HRL source code"
+                            "en":  "HRL source code",
+                            "zh":  "HRL 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -899,7 +969,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "EX kaynak kodu",
-                            "en":  "EX source code"
+                            "en":  "EX source code",
+                            "zh":  "EX 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -914,7 +985,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "ELM kaynak kodu",
-                            "en":  "ELM source code"
+                            "en":  "ELM source code",
+                            "zh":  "ELM 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -929,7 +1001,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "SOL kaynak kodu",
-                            "en":  "SOL source code"
+                            "en":  "SOL source code",
+                            "zh":  "SOL 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -944,7 +1017,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "ASM kaynak kodu",
-                            "en":  "ASM source code"
+                            "en":  "ASM source code",
+                            "zh":  "汇编源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -959,7 +1033,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "S kaynak kodu",
-                            "en":  "S source code"
+                            "en":  "S source code",
+                            "zh":  "S 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -974,7 +1049,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "PAS kaynak kodu",
-                            "en":  "PAS source code"
+                            "en":  "PAS source code",
+                            "zh":  "PAS 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -989,7 +1065,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "PP kaynak kodu",
-                            "en":  "PP source code"
+                            "en":  "PP source code",
+                            "zh":  "PP 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1004,7 +1081,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "D kaynak kodu",
-                            "en":  "D source code"
+                            "en":  "D source code",
+                            "zh":  "D 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1019,7 +1097,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "NIM kaynak kodu",
-                            "en":  "NIM source code"
+                            "en":  "NIM source code",
+                            "zh":  "NIM 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1034,7 +1113,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "ZIG kaynak kodu",
-                            "en":  "ZIG source code"
+                            "en":  "ZIG source code",
+                            "zh":  "Zig 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1049,7 +1129,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "V kaynak kodu",
-                            "en":  "V source code"
+                            "en":  "V source code",
+                            "zh":  "V 源代码"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1064,7 +1145,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "VUE kaynak kodu",
-                            "en":  "VUE source code"
+                            "en":  "VUE source code",
+                            "zh":  "Vue 组件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1079,7 +1161,8 @@
         "category":  "code",
         "displayName":  {
                             "tr":  "SVELTE kaynak kodu",
-                            "en":  "SVELTE source code"
+                            "en":  "SVELTE source code",
+                            "zh":  "Svelte 组件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1094,7 +1177,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "TXT belgesi",
-                            "en":  "TXT document"
+                            "en":  "TXT document",
+                            "zh":  "纯文本文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1109,7 +1193,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "Markdown belgesi",
-                            "en":  "Markdown document"
+                            "en":  "Markdown document",
+                            "zh":  "Markdown 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1124,7 +1209,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "MARKDOWN belgesi",
-                            "en":  "MARKDOWN document"
+                            "en":  "MARKDOWN document",
+                            "zh":  "Markdown 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1139,7 +1225,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "RST belgesi",
-                            "en":  "RST document"
+                            "en":  "RST document",
+                            "zh":  "RST 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1154,7 +1241,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ADOC belgesi",
-                            "en":  "ADOC document"
+                            "en":  "ADOC document",
+                            "zh":  "ADOC 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1169,7 +1257,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ASCIIDOC belgesi",
-                            "en":  "ASCIIDOC document"
+                            "en":  "ASCIIDOC document",
+                            "zh":  "ASCIIDOC 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1184,7 +1273,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "TEX belgesi",
-                            "en":  "TEX document"
+                            "en":  "TEX document",
+                            "zh":  "TeX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1199,7 +1289,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "LATEX belgesi",
-                            "en":  "LATEX document"
+                            "en":  "LATEX document",
+                            "zh":  "LaTeX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1214,7 +1305,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "LOG belgesi",
-                            "en":  "LOG document"
+                            "en":  "LOG document",
+                            "zh":  "日志文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1229,7 +1321,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "NFO belgesi",
-                            "en":  "NFO document"
+                            "en":  "NFO document",
+                            "zh":  "NFO 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1244,7 +1337,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "README belgesi",
-                            "en":  "README document"
+                            "en":  "README document",
+                            "zh":  "README 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1259,7 +1353,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "RTF belgesi",
-                            "en":  "RTF document"
+                            "en":  "RTF document",
+                            "zh":  "RTF 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1274,7 +1369,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "TEXTILE belgesi",
-                            "en":  "TEXTILE document"
+                            "en":  "TEXTILE document",
+                            "zh":  "TEXTILE 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1289,7 +1385,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ORG belgesi",
-                            "en":  "ORG document"
+                            "en":  "ORG document",
+                            "zh":  "ORG 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1304,7 +1401,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "WIKI belgesi",
-                            "en":  "WIKI document"
+                            "en":  "WIKI document",
+                            "zh":  "WIKI 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1319,7 +1417,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "MAN belgesi",
-                            "en":  "MAN document"
+                            "en":  "MAN document",
+                            "zh":  "MAN 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1334,7 +1433,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ME belgesi",
-                            "en":  "ME document"
+                            "en":  "ME document",
+                            "zh":  "ME 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1349,7 +1449,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ASC belgesi",
-                            "en":  "ASC document"
+                            "en":  "ASC document",
+                            "zh":  "ASC 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1364,7 +1465,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ETX belgesi",
-                            "en":  "ETX document"
+                            "en":  "ETX document",
+                            "zh":  "ETX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1379,7 +1481,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "UTF8 belgesi",
-                            "en":  "UTF8 document"
+                            "en":  "UTF8 document",
+                            "zh":  "UTF8 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1394,7 +1497,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "TEXT belgesi",
-                            "en":  "TEXT document"
+                            "en":  "TEXT document",
+                            "zh":  "TEXT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1409,7 +1513,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "FODT belgesi",
-                            "en":  "FODT document"
+                            "en":  "FODT document",
+                            "zh":  "FODT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1424,7 +1529,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "UOT belgesi",
-                            "en":  "UOT document"
+                            "en":  "UOT document",
+                            "zh":  "UOT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1439,7 +1545,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "STW belgesi",
-                            "en":  "STW document"
+                            "en":  "STW document",
+                            "zh":  "STW 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1454,7 +1561,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "SXW belgesi",
-                            "en":  "SXW document"
+                            "en":  "SXW document",
+                            "zh":  "SXW 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1469,7 +1577,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "PAGES belgesi",
-                            "en":  "PAGES document"
+                            "en":  "PAGES document",
+                            "zh":  "PAGES 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1484,7 +1593,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "WPD belgesi",
-                            "en":  "WPD document"
+                            "en":  "WPD document",
+                            "zh":  "WPD 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1499,7 +1609,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "WPS belgesi",
-                            "en":  "WPS document"
+                            "en":  "WPS document",
+                            "zh":  "WPS 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1514,7 +1625,8 @@
         "category":  "text",
         "displayName":  {
                             "tr":  "ABW belgesi",
-                            "en":  "ABW document"
+                            "en":  "ABW document",
+                            "zh":  "ABW 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1529,7 +1641,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "JSON verisi",
-                            "en":  "JSON data"
+                            "en":  "JSON data",
+                            "zh":  "JSON 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1543,7 +1656,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "JSONC verisi",
-                            "en":  "JSONC data file"
+                            "en":  "JSONC data file",
+                            "zh":  "JSONC 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1557,7 +1671,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "JSON5 verisi",
-                            "en":  "JSON5 data file"
+                            "en":  "JSON5 data file",
+                            "zh":  "JSON5 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1571,7 +1686,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "XML verisi",
-                            "en":  "XML data file"
+                            "en":  "XML data file",
+                            "zh":  "XML 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1585,7 +1701,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "YAML verisi",
-                            "en":  "YAML data file"
+                            "en":  "YAML data file",
+                            "zh":  "YAML 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1599,7 +1716,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "YML verisi",
-                            "en":  "YML data file"
+                            "en":  "YML data file",
+                            "zh":  "YML 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1613,7 +1731,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "TOML verisi",
-                            "en":  "TOML data file"
+                            "en":  "TOML data file",
+                            "zh":  "TOML 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1627,7 +1746,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "INI verisi",
-                            "en":  "INI data file"
+                            "en":  "INI data file",
+                            "zh":  "INI 配置文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1641,7 +1761,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "CFG verisi",
-                            "en":  "CFG data file"
+                            "en":  "CFG data file",
+                            "zh":  "CFG 配置文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1655,7 +1776,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "CONF verisi",
-                            "en":  "CONF data file"
+                            "en":  "CONF data file",
+                            "zh":  "CONF 配置文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1669,7 +1791,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "CONFIG verisi",
-                            "en":  "CONFIG data file"
+                            "en":  "CONFIG data file",
+                            "zh":  "CONFIG 配置文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1683,7 +1806,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "PROPERTIES verisi",
-                            "en":  "PROPERTIES data file"
+                            "en":  "PROPERTIES data file",
+                            "zh":  "PROPERTIES 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1697,7 +1821,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "ENV verisi",
-                            "en":  "ENV data file"
+                            "en":  "ENV data file",
+                            "zh":  "ENV 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1711,7 +1836,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "DOTENV verisi",
-                            "en":  "DOTENV data file"
+                            "en":  "DOTENV data file",
+                            "zh":  "DOTENV 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1725,7 +1851,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "CSV verisi",
-                            "en":  "CSV data file"
+                            "en":  "CSV data file",
+                            "zh":  "CSV 表格文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1739,7 +1866,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "TSV verisi",
-                            "en":  "TSV data file"
+                            "en":  "TSV data file",
+                            "zh":  "TSV 表格文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1753,7 +1881,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "SQL verisi",
-                            "en":  "SQL data file"
+                            "en":  "SQL data file",
+                            "zh":  "SQL 脚本"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1767,7 +1896,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "DB verisi",
-                            "en":  "DB data file"
+                            "en":  "DB data file",
+                            "zh":  "DB 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1781,7 +1911,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "SQLITE verisi",
-                            "en":  "SQLITE data file"
+                            "en":  "SQLITE data file",
+                            "zh":  "SQLite 数据库"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1795,7 +1926,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "SQLITE3 verisi",
-                            "en":  "SQLITE3 data file"
+                            "en":  "SQLITE3 data file",
+                            "zh":  "SQLite 3 数据库"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1809,7 +1941,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "PARQUET verisi",
-                            "en":  "PARQUET data file"
+                            "en":  "PARQUET data file",
+                            "zh":  "PARQUET 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1823,7 +1956,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "AVRO verisi",
-                            "en":  "AVRO data file"
+                            "en":  "AVRO data file",
+                            "zh":  "AVRO 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1837,7 +1971,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "PROTO verisi",
-                            "en":  "PROTO data file"
+                            "en":  "PROTO data file",
+                            "zh":  "PROTO 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1851,7 +1986,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "GRAPHQL verisi",
-                            "en":  "GRAPHQL data file"
+                            "en":  "GRAPHQL data file",
+                            "zh":  "GRAPHQL 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1865,7 +2001,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "GQL verisi",
-                            "en":  "GQL data file"
+                            "en":  "GQL data file",
+                            "zh":  "GQL 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1879,7 +2016,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "XSD verisi",
-                            "en":  "XSD data file"
+                            "en":  "XSD data file",
+                            "zh":  "XSD 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1893,7 +2031,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "XSL verisi",
-                            "en":  "XSL data file"
+                            "en":  "XSL data file",
+                            "zh":  "XSL 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1907,7 +2046,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "XSLT verisi",
-                            "en":  "XSLT data file"
+                            "en":  "XSLT data file",
+                            "zh":  "XSLT 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1921,7 +2061,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "DTD verisi",
-                            "en":  "DTD data file"
+                            "en":  "DTD data file",
+                            "zh":  "DTD 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1935,7 +2076,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "PLIST verisi",
-                            "en":  "PLIST data file"
+                            "en":  "PLIST data file",
+                            "zh":  "PLIST 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1949,7 +2091,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "REG verisi",
-                            "en":  "REG data file"
+                            "en":  "REG data file",
+                            "zh":  "Windows 注册表文件（REG）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1963,7 +2106,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "INF verisi",
-                            "en":  "INF data file"
+                            "en":  "INF data file",
+                            "zh":  "安装信息文件（INF）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1977,7 +2121,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "MANIFEST verisi",
-                            "en":  "MANIFEST data file"
+                            "en":  "MANIFEST data file",
+                            "zh":  "MANIFEST 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -1991,7 +2136,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "LOCK verisi",
-                            "en":  "LOCK data file"
+                            "en":  "LOCK data file",
+                            "zh":  "LOCK 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2005,7 +2151,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "EDITORCONFIG verisi",
-                            "en":  "EDITORCONFIG data file"
+                            "en":  "EDITORCONFIG data file",
+                            "zh":  "EDITORCONFIG 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2019,7 +2166,8 @@
         "category":  "data",
         "displayName":  {
                             "tr":  "GITIGNORE verisi",
-                            "en":  "GITIGNORE data file"
+                            "en":  "GITIGNORE data file",
+                            "zh":  "GITIGNORE 数据文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2033,7 +2181,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "HTML belgesi",
-                            "en":  "HTML document"
+                            "en":  "HTML document",
+                            "zh":  "HTML 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2048,7 +2197,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "HTM web dosyası",
-                            "en":  "HTM web file"
+                            "en":  "HTM web file",
+                            "zh":  "HTML 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2063,7 +2213,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "XHTML web dosyası",
-                            "en":  "XHTML web file"
+                            "en":  "XHTML web file",
+                            "zh":  "XHTML 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2078,7 +2229,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "CSS stil sayfası",
-                            "en":  "CSS stylesheet"
+                            "en":  "CSS stylesheet",
+                            "zh":  "CSS 样式表"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2093,7 +2245,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "SCSS web dosyası",
-                            "en":  "SCSS web file"
+                            "en":  "SCSS web file",
+                            "zh":  "SCSS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2108,7 +2261,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "SASS web dosyası",
-                            "en":  "SASS web file"
+                            "en":  "SASS web file",
+                            "zh":  "SASS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2123,7 +2277,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "LESS web dosyası",
-                            "en":  "LESS web file"
+                            "en":  "LESS web file",
+                            "zh":  "LESS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2138,7 +2293,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "STYL web dosyası",
-                            "en":  "STYL web file"
+                            "en":  "STYL web file",
+                            "zh":  "STYL 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2153,7 +2309,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "SVG web dosyası",
-                            "en":  "SVG web file"
+                            "en":  "SVG web file",
+                            "zh":  "SVG 矢量图"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2168,7 +2325,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "WASM web dosyası",
-                            "en":  "WASM web file"
+                            "en":  "WASM web file",
+                            "zh":  "WebAssembly 模块"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2183,7 +2341,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "WEBMANIFEST web dosyası",
-                            "en":  "WEBMANIFEST web file"
+                            "en":  "WEBMANIFEST web file",
+                            "zh":  "WEBMANIFEST 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2198,7 +2357,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "MAP web dosyası",
-                            "en":  "MAP web file"
+                            "en":  "MAP web file",
+                            "zh":  "MAP 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2213,7 +2373,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "MHT web dosyası",
-                            "en":  "MHT web file"
+                            "en":  "MHT web file",
+                            "zh":  "MHT 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2228,7 +2389,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "MHTML web dosyası",
-                            "en":  "MHTML web file"
+                            "en":  "MHTML web file",
+                            "zh":  "MHTML 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2243,7 +2405,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "XHT web dosyası",
-                            "en":  "XHT web file"
+                            "en":  "XHT web file",
+                            "zh":  "XHT 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2258,7 +2421,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "SHTML web dosyası",
-                            "en":  "SHTML web file"
+                            "en":  "SHTML web file",
+                            "zh":  "SHTML 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2273,7 +2437,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "ASP web dosyası",
-                            "en":  "ASP web file"
+                            "en":  "ASP web file",
+                            "zh":  "ASP 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2288,7 +2453,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "ASPX web dosyası",
-                            "en":  "ASPX web file"
+                            "en":  "ASPX web file",
+                            "zh":  "ASPX 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2303,7 +2469,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "JSP web dosyası",
-                            "en":  "JSP web file"
+                            "en":  "JSP web file",
+                            "zh":  "JSP 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2318,7 +2485,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "TWIG web dosyası",
-                            "en":  "TWIG web file"
+                            "en":  "TWIG web file",
+                            "zh":  "TWIG 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2333,7 +2501,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "HBS web dosyası",
-                            "en":  "HBS web file"
+                            "en":  "HBS web file",
+                            "zh":  "HBS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2348,7 +2517,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "HANDLEBARS web dosyası",
-                            "en":  "HANDLEBARS web file"
+                            "en":  "HANDLEBARS web file",
+                            "zh":  "HANDLEBARS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2363,7 +2533,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "EJS web dosyası",
-                            "en":  "EJS web file"
+                            "en":  "EJS web file",
+                            "zh":  "EJS 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2378,7 +2549,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "PUG web dosyası",
-                            "en":  "PUG web file"
+                            "en":  "PUG web file",
+                            "zh":  "PUG 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2393,7 +2565,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "JADE web dosyası",
-                            "en":  "JADE web file"
+                            "en":  "JADE web file",
+                            "zh":  "JADE 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2408,7 +2581,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "RAZOR web dosyası",
-                            "en":  "RAZOR web file"
+                            "en":  "RAZOR web file",
+                            "zh":  "RAZOR 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2423,7 +2597,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "CSHTML web dosyası",
-                            "en":  "CSHTML web file"
+                            "en":  "CSHTML web file",
+                            "zh":  "CSHTML 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2438,7 +2613,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "RSS web dosyası",
-                            "en":  "RSS web file"
+                            "en":  "RSS web file",
+                            "zh":  "RSS 订阅源"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2453,7 +2629,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "ATOM web dosyası",
-                            "en":  "ATOM web file"
+                            "en":  "ATOM web file",
+                            "zh":  "Atom 订阅源"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2468,7 +2645,8 @@
         "category":  "web",
         "displayName":  {
                             "tr":  "WEBLOC web dosyası",
-                            "en":  "WEBLOC web file"
+                            "en":  "WEBLOC web file",
+                            "zh":  "WEBLOC 网页文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2483,7 +2661,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PNG görseli",
-                            "en":  "PNG image"
+                            "en":  "PNG image",
+                            "zh":  "PNG 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2498,7 +2677,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "JPEG görseli",
-                            "en":  "JPEG image"
+                            "en":  "JPEG image",
+                            "zh":  "JPEG 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2513,7 +2693,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "JPEG görseli",
-                            "en":  "JPEG image"
+                            "en":  "JPEG image",
+                            "zh":  "JPEG 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2528,7 +2709,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "JPE görseli",
-                            "en":  "JPE image"
+                            "en":  "JPE image",
+                            "zh":  "JPE 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2543,7 +2725,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "GIF görseli",
-                            "en":  "GIF image"
+                            "en":  "GIF image",
+                            "zh":  "GIF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2558,7 +2741,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "BMP görseli",
-                            "en":  "BMP image"
+                            "en":  "BMP image",
+                            "zh":  "BMP 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2573,7 +2757,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "TIF görseli",
-                            "en":  "TIF image"
+                            "en":  "TIF image",
+                            "zh":  "TIF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2588,7 +2773,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "TIFF görseli",
-                            "en":  "TIFF image"
+                            "en":  "TIFF image",
+                            "zh":  "TIFF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2603,7 +2789,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "WebP görseli",
-                            "en":  "WebP image"
+                            "en":  "WebP image",
+                            "zh":  "WebP 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2618,7 +2805,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "AVIF görseli",
-                            "en":  "AVIF image"
+                            "en":  "AVIF image",
+                            "zh":  "AVIF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2633,7 +2821,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "HEIC görseli",
-                            "en":  "HEIC image"
+                            "en":  "HEIC image",
+                            "zh":  "HEIC 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2648,7 +2837,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "HEIF görseli",
-                            "en":  "HEIF image"
+                            "en":  "HEIF image",
+                            "zh":  "HEIF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2663,7 +2853,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "ICO görseli",
-                            "en":  "ICO image"
+                            "en":  "ICO image",
+                            "zh":  "Windows 图标（ICO）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2678,7 +2869,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "CUR görseli",
-                            "en":  "CUR image"
+                            "en":  "CUR image",
+                            "zh":  "Windows 光标（CUR）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2693,7 +2885,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "RAW görseli",
-                            "en":  "RAW image"
+                            "en":  "RAW image",
+                            "zh":  "RAW 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2708,7 +2901,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "DNG görseli",
-                            "en":  "DNG image"
+                            "en":  "DNG image",
+                            "zh":  "DNG 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2723,7 +2917,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "CR2 görseli",
-                            "en":  "CR2 image"
+                            "en":  "CR2 image",
+                            "zh":  "CR2 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2738,7 +2933,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "NEF görseli",
-                            "en":  "NEF image"
+                            "en":  "NEF image",
+                            "zh":  "NEF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2753,7 +2949,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "ARW görseli",
-                            "en":  "ARW image"
+                            "en":  "ARW image",
+                            "zh":  "ARW 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2768,7 +2965,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "ORF görseli",
-                            "en":  "ORF image"
+                            "en":  "ORF image",
+                            "zh":  "ORF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2783,7 +2981,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "RW2 görseli",
-                            "en":  "RW2 image"
+                            "en":  "RW2 image",
+                            "zh":  "RW2 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2798,7 +2997,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PSD görseli",
-                            "en":  "PSD image"
+                            "en":  "PSD image",
+                            "zh":  "PSD 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2813,7 +3013,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "XCF görseli",
-                            "en":  "XCF image"
+                            "en":  "XCF image",
+                            "zh":  "XCF 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2828,7 +3029,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "KRA görseli",
-                            "en":  "KRA image"
+                            "en":  "KRA image",
+                            "zh":  "KRA 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2843,7 +3045,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "ORA görseli",
-                            "en":  "ORA image"
+                            "en":  "ORA image",
+                            "zh":  "ORA 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2858,7 +3061,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PBM görseli",
-                            "en":  "PBM image"
+                            "en":  "PBM image",
+                            "zh":  "PBM 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2873,7 +3077,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PGM görseli",
-                            "en":  "PGM image"
+                            "en":  "PGM image",
+                            "zh":  "PGM 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2888,7 +3093,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PPM görseli",
-                            "en":  "PPM image"
+                            "en":  "PPM image",
+                            "zh":  "PPM 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2903,7 +3109,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "PNM görseli",
-                            "en":  "PNM image"
+                            "en":  "PNM image",
+                            "zh":  "PNM 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2918,7 +3125,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "TGA görseli",
-                            "en":  "TGA image"
+                            "en":  "TGA image",
+                            "zh":  "TGA 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2933,7 +3141,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "DDS görseli",
-                            "en":  "DDS image"
+                            "en":  "DDS image",
+                            "zh":  "DDS 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2948,7 +3157,8 @@
         "category":  "images",
         "displayName":  {
                             "tr":  "JXL görseli",
-                            "en":  "JXL image"
+                            "en":  "JXL image",
+                            "zh":  "JXL 图像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2963,7 +3173,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "MP3 ses dosyası",
-                            "en":  "MP3 audio file"
+                            "en":  "MP3 audio file",
+                            "zh":  "MP3 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2977,7 +3188,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "WAV ses dosyası",
-                            "en":  "WAV audio file"
+                            "en":  "WAV audio file",
+                            "zh":  "WAV 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -2991,7 +3203,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "FLAC ses dosyası",
-                            "en":  "FLAC audio file"
+                            "en":  "FLAC audio file",
+                            "zh":  "FLAC 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3005,7 +3218,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AAC ses dosyası",
-                            "en":  "AAC audio file"
+                            "en":  "AAC audio file",
+                            "zh":  "AAC 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3019,7 +3233,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "M4A ses dosyası",
-                            "en":  "M4A audio file"
+                            "en":  "M4A audio file",
+                            "zh":  "M4A 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3033,7 +3248,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "OGG ses dosyası",
-                            "en":  "OGG audio file"
+                            "en":  "OGG audio file",
+                            "zh":  "OGG 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3047,7 +3263,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "OGA ses dosyası",
-                            "en":  "OGA audio file"
+                            "en":  "OGA audio file",
+                            "zh":  "OGA 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3061,7 +3278,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "OPUS ses dosyası",
-                            "en":  "OPUS audio file"
+                            "en":  "OPUS audio file",
+                            "zh":  "OPUS 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3075,7 +3293,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "WMA ses dosyası",
-                            "en":  "WMA audio file"
+                            "en":  "WMA audio file",
+                            "zh":  "WMA 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3089,7 +3308,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AIFF ses dosyası",
-                            "en":  "AIFF audio file"
+                            "en":  "AIFF audio file",
+                            "zh":  "AIFF 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3103,7 +3323,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AIF ses dosyası",
-                            "en":  "AIF audio file"
+                            "en":  "AIF audio file",
+                            "zh":  "AIF 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3117,7 +3338,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "MID ses dosyası",
-                            "en":  "MID audio file"
+                            "en":  "MID audio file",
+                            "zh":  "MID 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3131,7 +3353,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "MIDI ses dosyası",
-                            "en":  "MIDI audio file"
+                            "en":  "MIDI audio file",
+                            "zh":  "MIDI 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3145,7 +3368,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AMR ses dosyası",
-                            "en":  "AMR audio file"
+                            "en":  "AMR audio file",
+                            "zh":  "AMR 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3159,7 +3383,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "APE ses dosyası",
-                            "en":  "APE audio file"
+                            "en":  "APE audio file",
+                            "zh":  "APE 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3173,7 +3398,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "ALAC ses dosyası",
-                            "en":  "ALAC audio file"
+                            "en":  "ALAC audio file",
+                            "zh":  "ALAC 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3187,7 +3413,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AC3 ses dosyası",
-                            "en":  "AC3 audio file"
+                            "en":  "AC3 audio file",
+                            "zh":  "AC3 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3201,7 +3428,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "DTS ses dosyası",
-                            "en":  "DTS audio file"
+                            "en":  "DTS audio file",
+                            "zh":  "DTS 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3215,7 +3443,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "MKA ses dosyası",
-                            "en":  "MKA audio file"
+                            "en":  "MKA audio file",
+                            "zh":  "MKA 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3229,7 +3458,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "RA ses dosyası",
-                            "en":  "RA audio file"
+                            "en":  "RA audio file",
+                            "zh":  "RA 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3243,7 +3473,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "RAM ses dosyası",
-                            "en":  "RAM audio file"
+                            "en":  "RAM audio file",
+                            "zh":  "RAM 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3257,7 +3488,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "CAF ses dosyası",
-                            "en":  "CAF audio file"
+                            "en":  "CAF audio file",
+                            "zh":  "CAF 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3271,7 +3503,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "AU ses dosyası",
-                            "en":  "AU audio file"
+                            "en":  "AU audio file",
+                            "zh":  "AU 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3285,7 +3518,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "SND ses dosyası",
-                            "en":  "SND audio file"
+                            "en":  "SND audio file",
+                            "zh":  "SND 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3299,7 +3533,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "VOC ses dosyası",
-                            "en":  "VOC audio file"
+                            "en":  "VOC audio file",
+                            "zh":  "VOC 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3313,7 +3548,8 @@
         "category":  "audio",
         "displayName":  {
                             "tr":  "WEBA ses dosyası",
-                            "en":  "WEBA audio file"
+                            "en":  "WEBA audio file",
+                            "zh":  "WEBA 音频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3327,7 +3563,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MPEG-4 videosu",
-                            "en":  "MPEG-4 video"
+                            "en":  "MPEG-4 video",
+                            "zh":  "MPEG-4 视频"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3342,7 +3579,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "M4V video dosyası",
-                            "en":  "M4V video file"
+                            "en":  "M4V video file",
+                            "zh":  "M4V 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3357,7 +3595,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MKV video dosyası",
-                            "en":  "MKV video file"
+                            "en":  "MKV video file",
+                            "zh":  "MKV 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3372,7 +3611,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "AVI video dosyası",
-                            "en":  "AVI video file"
+                            "en":  "AVI video file",
+                            "zh":  "AVI 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3387,7 +3627,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MOV video dosyası",
-                            "en":  "MOV video file"
+                            "en":  "MOV video file",
+                            "zh":  "MOV 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3402,7 +3643,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "WMV video dosyası",
-                            "en":  "WMV video file"
+                            "en":  "WMV video file",
+                            "zh":  "WMV 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3417,7 +3659,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "WEBM video dosyası",
-                            "en":  "WEBM video file"
+                            "en":  "WEBM video file",
+                            "zh":  "WEBM 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3432,7 +3675,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MPEG video dosyası",
-                            "en":  "MPEG video file"
+                            "en":  "MPEG video file",
+                            "zh":  "MPEG 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3447,7 +3691,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MPG video dosyası",
-                            "en":  "MPG video file"
+                            "en":  "MPG video file",
+                            "zh":  "MPG 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3462,7 +3707,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MPE video dosyası",
-                            "en":  "MPE video file"
+                            "en":  "MPE video file",
+                            "zh":  "MPE 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3477,7 +3723,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "TSVDO video dosyası",
-                            "en":  "TSVDO video file"
+                            "en":  "TSVDO video file",
+                            "zh":  "TSVDO 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3492,7 +3739,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MTS video dosyası",
-                            "en":  "MTS video file"
+                            "en":  "MTS video file",
+                            "zh":  "MTS 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3507,7 +3755,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "M2TS video dosyası",
-                            "en":  "M2TS video file"
+                            "en":  "M2TS video file",
+                            "zh":  "M2TS 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3522,7 +3771,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "3GP video dosyası",
-                            "en":  "3GP video file"
+                            "en":  "3GP video file",
+                            "zh":  "3GP 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3537,7 +3787,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "3G2 video dosyası",
-                            "en":  "3G2 video file"
+                            "en":  "3G2 video file",
+                            "zh":  "3G2 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3552,7 +3803,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "FLV video dosyası",
-                            "en":  "FLV video file"
+                            "en":  "FLV video file",
+                            "zh":  "FLV 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3567,7 +3819,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "F4V video dosyası",
-                            "en":  "F4V video file"
+                            "en":  "F4V video file",
+                            "zh":  "F4V 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3582,7 +3835,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "OGV video dosyası",
-                            "en":  "OGV video file"
+                            "en":  "OGV video file",
+                            "zh":  "OGV 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3597,7 +3851,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "VOB video dosyası",
-                            "en":  "VOB video file"
+                            "en":  "VOB video file",
+                            "zh":  "VOB 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3612,7 +3867,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "RM video dosyası",
-                            "en":  "RM video file"
+                            "en":  "RM video file",
+                            "zh":  "RM 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3627,7 +3883,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "RMVB video dosyası",
-                            "en":  "RMVB video file"
+                            "en":  "RMVB video file",
+                            "zh":  "RMVB 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3642,7 +3899,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "ASF video dosyası",
-                            "en":  "ASF video file"
+                            "en":  "ASF video file",
+                            "zh":  "ASF 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3657,7 +3915,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "DIVX video dosyası",
-                            "en":  "DIVX video file"
+                            "en":  "DIVX video file",
+                            "zh":  "DIVX 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3672,7 +3931,8 @@
         "category":  "video",
         "displayName":  {
                             "tr":  "MXF video dosyası",
-                            "en":  "MXF video file"
+                            "en":  "MXF video file",
+                            "zh":  "MXF 视频文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3687,7 +3947,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "ZIP arşivi",
-                            "en":  "ZIP archive"
+                            "en":  "ZIP archive",
+                            "zh":  "ZIP 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3702,7 +3963,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "7-Zip arşivi",
-                            "en":  "7-Zip archive"
+                            "en":  "7-Zip archive",
+                            "zh":  "7-Zip 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3717,7 +3979,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "RAR arşivi",
-                            "en":  "RAR archive"
+                            "en":  "RAR archive",
+                            "zh":  "RAR 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3732,7 +3995,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "TAR arşivi",
-                            "en":  "TAR archive"
+                            "en":  "TAR archive",
+                            "zh":  "TAR 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3747,7 +4011,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "GZ arşivi",
-                            "en":  "GZ archive"
+                            "en":  "GZ archive",
+                            "zh":  "GZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3762,7 +4027,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "GZIP arşivi",
-                            "en":  "GZIP archive"
+                            "en":  "GZIP archive",
+                            "zh":  "GZIP 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3777,7 +4043,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "BZ2 arşivi",
-                            "en":  "BZ2 archive"
+                            "en":  "BZ2 archive",
+                            "zh":  "BZ2 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3792,7 +4059,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "BZIP2 arşivi",
-                            "en":  "BZIP2 archive"
+                            "en":  "BZIP2 archive",
+                            "zh":  "BZIP2 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3807,7 +4075,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "XZ arşivi",
-                            "en":  "XZ archive"
+                            "en":  "XZ archive",
+                            "zh":  "XZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3822,7 +4091,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "LZ arşivi",
-                            "en":  "LZ archive"
+                            "en":  "LZ archive",
+                            "zh":  "LZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3837,7 +4107,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "LZMA arşivi",
-                            "en":  "LZMA archive"
+                            "en":  "LZMA archive",
+                            "zh":  "LZMA 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3852,7 +4123,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "ZST arşivi",
-                            "en":  "ZST archive"
+                            "en":  "ZST archive",
+                            "zh":  "ZST 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3867,7 +4139,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "CAB arşivi",
-                            "en":  "CAB archive"
+                            "en":  "CAB archive",
+                            "zh":  "CAB 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3882,7 +4155,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "ISO arşivi",
-                            "en":  "ISO archive"
+                            "en":  "ISO archive",
+                            "zh":  "ISO 光盘映像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3897,7 +4171,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "IMG arşivi",
-                            "en":  "IMG archive"
+                            "en":  "IMG archive",
+                            "zh":  "IMG 磁盘映像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3912,7 +4187,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "DMG arşivi",
-                            "en":  "DMG archive"
+                            "en":  "DMG archive",
+                            "zh":  "DMG 磁盘映像"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3927,7 +4203,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "TGZ arşivi",
-                            "en":  "TGZ archive"
+                            "en":  "TGZ archive",
+                            "zh":  "TGZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3942,7 +4219,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "TBZ arşivi",
-                            "en":  "TBZ archive"
+                            "en":  "TBZ archive",
+                            "zh":  "TBZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3957,7 +4235,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "TBZ2 arşivi",
-                            "en":  "TBZ2 archive"
+                            "en":  "TBZ2 archive",
+                            "zh":  "TBZ2 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3972,7 +4251,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "TXZ arşivi",
-                            "en":  "TXZ archive"
+                            "en":  "TXZ archive",
+                            "zh":  "TXZ 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -3987,7 +4267,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "CPIO arşivi",
-                            "en":  "CPIO archive"
+                            "en":  "CPIO archive",
+                            "zh":  "CPIO 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4002,7 +4283,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "AR arşivi",
-                            "en":  "AR archive"
+                            "en":  "AR archive",
+                            "zh":  "AR 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4017,7 +4299,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "DEB arşivi",
-                            "en":  "DEB archive"
+                            "en":  "DEB archive",
+                            "zh":  "DEB 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4032,7 +4315,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "RPM arşivi",
-                            "en":  "RPM archive"
+                            "en":  "RPM archive",
+                            "zh":  "RPM 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4047,7 +4331,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "APK arşivi",
-                            "en":  "APK archive"
+                            "en":  "APK archive",
+                            "zh":  "Android 安装包（APK）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4062,7 +4347,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "XPI arşivi",
-                            "en":  "XPI archive"
+                            "en":  "XPI archive",
+                            "zh":  "XPI 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4077,7 +4363,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "CRX arşivi",
-                            "en":  "CRX archive"
+                            "en":  "CRX archive",
+                            "zh":  "CRX 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4092,7 +4379,8 @@
         "category":  "archive",
         "displayName":  {
                             "tr":  "PAK arşivi",
-                            "en":  "PAK archive"
+                            "en":  "PAK archive",
+                            "zh":  "PAK 压缩包"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4107,7 +4395,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "DOC belgesi",
-                            "en":  "DOC document"
+                            "en":  "DOC document",
+                            "zh":  "Word 文档（DOC）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4125,7 +4414,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "Microsoft Word belgesi",
-                            "en":  "Microsoft Word document"
+                            "en":  "Microsoft Word document",
+                            "zh":  "Microsoft Word 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4143,7 +4433,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "DOCM belgesi",
-                            "en":  "DOCM document"
+                            "en":  "DOCM document",
+                            "zh":  "DOCM 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4161,7 +4452,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "DOT belgesi",
-                            "en":  "DOT document"
+                            "en":  "DOT document",
+                            "zh":  "DOT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4179,7 +4471,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "DOTX belgesi",
-                            "en":  "DOTX document"
+                            "en":  "DOTX document",
+                            "zh":  "DOTX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4197,7 +4490,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "XLS belgesi",
-                            "en":  "XLS document"
+                            "en":  "XLS document",
+                            "zh":  "Excel 工作簿（XLS）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4215,7 +4509,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "Microsoft Excel çalışma kitabı",
-                            "en":  "Microsoft Excel workbook"
+                            "en":  "Microsoft Excel workbook",
+                            "zh":  "Microsoft Excel 工作簿"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4233,7 +4528,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "XLSM belgesi",
-                            "en":  "XLSM document"
+                            "en":  "XLSM document",
+                            "zh":  "XLSM 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4251,7 +4547,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "XLT belgesi",
-                            "en":  "XLT document"
+                            "en":  "XLT document",
+                            "zh":  "XLT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4269,7 +4566,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "XLTX belgesi",
-                            "en":  "XLTX document"
+                            "en":  "XLTX document",
+                            "zh":  "XLTX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4287,7 +4585,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "PPT belgesi",
-                            "en":  "PPT document"
+                            "en":  "PPT document",
+                            "zh":  "PowerPoint 演示文稿（PPT）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4305,7 +4604,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "Microsoft PowerPoint sunusu",
-                            "en":  "Microsoft PowerPoint presentation"
+                            "en":  "Microsoft PowerPoint presentation",
+                            "zh":  "Microsoft PowerPoint 演示文稿"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4323,7 +4623,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "PPTM belgesi",
-                            "en":  "PPTM document"
+                            "en":  "PPTM document",
+                            "zh":  "PPTM 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4341,7 +4642,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "POT belgesi",
-                            "en":  "POT document"
+                            "en":  "POT document",
+                            "zh":  "POT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4359,7 +4661,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "POTX belgesi",
-                            "en":  "POTX document"
+                            "en":  "POTX document",
+                            "zh":  "POTX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4377,7 +4680,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "ODT belgesi",
-                            "en":  "ODT document"
+                            "en":  "ODT document",
+                            "zh":  "ODT 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4395,7 +4699,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "ODS belgesi",
-                            "en":  "ODS document"
+                            "en":  "ODS document",
+                            "zh":  "ODS 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4413,7 +4718,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "ODP belgesi",
-                            "en":  "ODP document"
+                            "en":  "ODP document",
+                            "zh":  "ODP 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4431,7 +4737,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "ODG belgesi",
-                            "en":  "ODG document"
+                            "en":  "ODG document",
+                            "zh":  "ODG 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4449,7 +4756,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "PDF belgesi",
-                            "en":  "PDF document"
+                            "en":  "PDF document",
+                            "zh":  "PDF 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4467,7 +4775,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "EPUB belgesi",
-                            "en":  "EPUB document"
+                            "en":  "EPUB document",
+                            "zh":  "EPUB 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4485,7 +4794,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "MOBI belgesi",
-                            "en":  "MOBI document"
+                            "en":  "MOBI document",
+                            "zh":  "MOBI 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4503,7 +4813,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "AZW belgesi",
-                            "en":  "AZW document"
+                            "en":  "AZW document",
+                            "zh":  "AZW 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4521,7 +4832,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "AZW3 belgesi",
-                            "en":  "AZW3 document"
+                            "en":  "AZW3 document",
+                            "zh":  "AZW3 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4539,7 +4851,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "XPS belgesi",
-                            "en":  "XPS document"
+                            "en":  "XPS document",
+                            "zh":  "XPS 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4557,7 +4870,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "OXPS belgesi",
-                            "en":  "OXPS document"
+                            "en":  "OXPS document",
+                            "zh":  "OXPS 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4575,7 +4889,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "PUB belgesi",
-                            "en":  "PUB document"
+                            "en":  "PUB document",
+                            "zh":  "PUB 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4593,7 +4908,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "VSD belgesi",
-                            "en":  "VSD document"
+                            "en":  "VSD document",
+                            "zh":  "VSD 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4611,7 +4927,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "VSDX belgesi",
-                            "en":  "VSDX document"
+                            "en":  "VSDX document",
+                            "zh":  "VSDX 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4629,7 +4946,8 @@
         "category":  "office",
         "displayName":  {
                             "tr":  "ONE belgesi",
-                            "en":  "ONE document"
+                            "en":  "ONE document",
+                            "zh":  "ONE 文档"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4647,7 +4965,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "OBJ tasarım dosyası",
-                            "en":  "OBJ design file"
+                            "en":  "OBJ design file",
+                            "zh":  "OBJ 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4662,7 +4981,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "FBX tasarım dosyası",
-                            "en":  "FBX design file"
+                            "en":  "FBX design file",
+                            "zh":  "FBX 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4677,7 +4997,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "STL tasarım dosyası",
-                            "en":  "STL design file"
+                            "en":  "STL design file",
+                            "zh":  "STL 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4692,7 +5013,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "3DS tasarım dosyası",
-                            "en":  "3DS design file"
+                            "en":  "3DS design file",
+                            "zh":  "3DS 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4707,7 +5029,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "Blender sahnesi",
-                            "en":  "Blender scene"
+                            "en":  "Blender scene",
+                            "zh":  "Blender 场景"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4722,7 +5045,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "DAE tasarım dosyası",
-                            "en":  "DAE design file"
+                            "en":  "DAE design file",
+                            "zh":  "DAE 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4737,7 +5061,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "GLTF tasarım dosyası",
-                            "en":  "GLTF design file"
+                            "en":  "GLTF design file",
+                            "zh":  "GLTF 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4752,7 +5077,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "GLB tasarım dosyası",
-                            "en":  "GLB design file"
+                            "en":  "GLB design file",
+                            "zh":  "GLB 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4767,7 +5093,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "PLY tasarım dosyası",
-                            "en":  "PLY design file"
+                            "en":  "PLY design file",
+                            "zh":  "PLY 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4782,7 +5109,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "STEP tasarım dosyası",
-                            "en":  "STEP design file"
+                            "en":  "STEP design file",
+                            "zh":  "STEP 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4797,7 +5125,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "STP tasarım dosyası",
-                            "en":  "STP design file"
+                            "en":  "STP design file",
+                            "zh":  "STP 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4812,7 +5141,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "IGES tasarım dosyası",
-                            "en":  "IGES design file"
+                            "en":  "IGES design file",
+                            "zh":  "IGES 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4827,7 +5157,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "IGS tasarım dosyası",
-                            "en":  "IGS design file"
+                            "en":  "IGS design file",
+                            "zh":  "IGS 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4842,7 +5173,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "DWG tasarım dosyası",
-                            "en":  "DWG design file"
+                            "en":  "DWG design file",
+                            "zh":  "DWG 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4857,7 +5189,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "DXF tasarım dosyası",
-                            "en":  "DXF design file"
+                            "en":  "DXF design file",
+                            "zh":  "DXF 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4872,7 +5205,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "SKP tasarım dosyası",
-                            "en":  "SKP design file"
+                            "en":  "SKP design file",
+                            "zh":  "SKP 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4887,7 +5221,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "3DM tasarım dosyası",
-                            "en":  "3DM design file"
+                            "en":  "3DM design file",
+                            "zh":  "3DM 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4902,7 +5237,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "MAX tasarım dosyası",
-                            "en":  "MAX design file"
+                            "en":  "MAX design file",
+                            "zh":  "MAX 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4917,7 +5253,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "MA tasarım dosyası",
-                            "en":  "MA design file"
+                            "en":  "MA design file",
+                            "zh":  "MA 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4932,7 +5269,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "MB tasarım dosyası",
-                            "en":  "MB design file"
+                            "en":  "MB design file",
+                            "zh":  "MB 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4947,7 +5285,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "C4D tasarım dosyası",
-                            "en":  "C4D design file"
+                            "en":  "C4D design file",
+                            "zh":  "C4D 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4962,7 +5301,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "USD tasarım dosyası",
-                            "en":  "USD design file"
+                            "en":  "USD design file",
+                            "zh":  "USD 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4977,7 +5317,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "USDA tasarım dosyası",
-                            "en":  "USDA design file"
+                            "en":  "USDA design file",
+                            "zh":  "USDA 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -4992,7 +5333,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "USDC tasarım dosyası",
-                            "en":  "USDC design file"
+                            "en":  "USDC design file",
+                            "zh":  "USDC 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5007,7 +5349,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "USDZ tasarım dosyası",
-                            "en":  "USDZ design file"
+                            "en":  "USDZ design file",
+                            "zh":  "USDZ 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5022,7 +5365,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "SLDPRT tasarım dosyası",
-                            "en":  "SLDPRT design file"
+                            "en":  "SLDPRT design file",
+                            "zh":  "SLDPRT 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5037,7 +5381,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "SLDASM tasarım dosyası",
-                            "en":  "SLDASM design file"
+                            "en":  "SLDASM design file",
+                            "zh":  "SLDASM 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5052,7 +5397,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "IPT tasarım dosyası",
-                            "en":  "IPT design file"
+                            "en":  "IPT design file",
+                            "zh":  "IPT 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5067,7 +5413,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "IAM tasarım dosyası",
-                            "en":  "IAM design file"
+                            "en":  "IAM design file",
+                            "zh":  "IAM 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5082,7 +5429,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "FCSTD tasarım dosyası",
-                            "en":  "FCSTD design file"
+                            "en":  "FCSTD design file",
+                            "zh":  "FCSTD 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5097,7 +5445,8 @@
         "category":  "design",
         "displayName":  {
                             "tr":  "SCAD tasarım dosyası",
-                            "en":  "SCAD design file"
+                            "en":  "SCAD design file",
+                            "zh":  "SCAD 设计文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5112,7 +5461,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "TrueType yazı tipi",
-                            "en":  "TrueType font"
+                            "en":  "TrueType font",
+                            "zh":  "TrueType 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5125,7 +5475,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "OpenType yazı tipi",
-                            "en":  "OpenType font"
+                            "en":  "OpenType font",
+                            "zh":  "OpenType 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5138,7 +5489,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "WOFF yazı tipi",
-                            "en":  "WOFF font"
+                            "en":  "WOFF font",
+                            "zh":  "WOFF 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5151,7 +5503,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "WOFF2 yazı tipi",
-                            "en":  "WOFF2 font"
+                            "en":  "WOFF2 font",
+                            "zh":  "WOFF2 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5164,7 +5517,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "EOT yazı tipi",
-                            "en":  "EOT font"
+                            "en":  "EOT font",
+                            "zh":  "EOT 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5177,7 +5531,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "FON yazı tipi",
-                            "en":  "FON font"
+                            "en":  "FON font",
+                            "zh":  "FON 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5190,7 +5545,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "FNT yazı tipi",
-                            "en":  "FNT font"
+                            "en":  "FNT font",
+                            "zh":  "FNT 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5203,7 +5559,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "PFB yazı tipi",
-                            "en":  "PFB font"
+                            "en":  "PFB font",
+                            "zh":  "PFB 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5216,7 +5573,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "PFM yazı tipi",
-                            "en":  "PFM font"
+                            "en":  "PFM font",
+                            "zh":  "PFM 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5229,7 +5587,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "TTC yazı tipi",
-                            "en":  "TTC font"
+                            "en":  "TTC font",
+                            "zh":  "TTC 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5242,7 +5601,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "OTC yazı tipi",
-                            "en":  "OTC font"
+                            "en":  "OTC font",
+                            "zh":  "OTC 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5255,7 +5615,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "BDF yazı tipi",
-                            "en":  "BDF font"
+                            "en":  "BDF font",
+                            "zh":  "BDF 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5268,7 +5629,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "PCF yazı tipi",
-                            "en":  "PCF font"
+                            "en":  "PCF font",
+                            "zh":  "PCF 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5281,7 +5643,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "SFD yazı tipi",
-                            "en":  "SFD font"
+                            "en":  "SFD font",
+                            "zh":  "SFD 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5294,7 +5657,8 @@
         "category":  "fonts",
         "displayName":  {
                             "tr":  "UFO yazı tipi",
-                            "en":  "UFO font"
+                            "en":  "UFO font",
+                            "zh":  "UFO 字体"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5307,7 +5671,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "TORRENT dosyası",
-                            "en":  "TORRENT file"
+                            "en":  "TORRENT file",
+                            "zh":  "TORRENT 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5320,7 +5685,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "ICS dosyası",
-                            "en":  "ICS file"
+                            "en":  "ICS file",
+                            "zh":  "日历文件（ICS）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5333,7 +5699,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "VCF dosyası",
-                            "en":  "VCF file"
+                            "en":  "VCF file",
+                            "zh":  "电子名片（VCF）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5346,7 +5713,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "EML dosyası",
-                            "en":  "EML file"
+                            "en":  "EML file",
+                            "zh":  "电子邮件（EML）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5359,7 +5727,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "MSG dosyası",
-                            "en":  "MSG file"
+                            "en":  "MSG file",
+                            "zh":  "MSG 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5372,7 +5741,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "MBOX dosyası",
-                            "en":  "MBOX file"
+                            "en":  "MBOX file",
+                            "zh":  "MBOX 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5385,7 +5755,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "BIB dosyası",
-                            "en":  "BIB file"
+                            "en":  "BIB file",
+                            "zh":  "BIB 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5398,7 +5769,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "RIS dosyası",
-                            "en":  "RIS file"
+                            "en":  "RIS file",
+                            "zh":  "RIS 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5411,7 +5783,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "OPML dosyası",
-                            "en":  "OPML file"
+                            "en":  "OPML file",
+                            "zh":  "OPML 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5424,7 +5797,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "GPX dosyası",
-                            "en":  "GPX file"
+                            "en":  "GPX file",
+                            "zh":  "GPX 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5437,7 +5811,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "KML dosyası",
-                            "en":  "KML file"
+                            "en":  "KML file",
+                            "zh":  "KML 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5450,7 +5825,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "KMZ dosyası",
-                            "en":  "KMZ file"
+                            "en":  "KMZ file",
+                            "zh":  "KMZ 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5463,7 +5839,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "FIT dosyası",
-                            "en":  "FIT file"
+                            "en":  "FIT file",
+                            "zh":  "FIT 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5476,7 +5853,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "SAV dosyası",
-                            "en":  "SAV file"
+                            "en":  "SAV file",
+                            "zh":  "SAV 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5489,7 +5867,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "ROM dosyası",
-                            "en":  "ROM file"
+                            "en":  "ROM file",
+                            "zh":  "ROM 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5502,7 +5881,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "NES dosyası",
-                            "en":  "NES file"
+                            "en":  "NES file",
+                            "zh":  "NES 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5515,7 +5895,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "SFC dosyası",
-                            "en":  "SFC file"
+                            "en":  "SFC file",
+                            "zh":  "SFC 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5528,7 +5909,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "GBA dosyası",
-                            "en":  "GBA file"
+                            "en":  "GBA file",
+                            "zh":  "GBA 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5541,7 +5923,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "ISO2 dosyası",
-                            "en":  "ISO2 file"
+                            "en":  "ISO2 file",
+                            "zh":  "ISO2 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5554,7 +5937,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "CUE dosyası",
-                            "en":  "CUE file"
+                            "en":  "CUE file",
+                            "zh":  "CUE 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5567,7 +5951,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "PATCH dosyası",
-                            "en":  "PATCH file"
+                            "en":  "PATCH file",
+                            "zh":  "PATCH 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5580,7 +5965,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "DIFF dosyası",
-                            "en":  "DIFF file"
+                            "en":  "DIFF file",
+                            "zh":  "DIFF 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5593,7 +5979,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "DESKTOP dosyası",
-                            "en":  "DESKTOP file"
+                            "en":  "DESKTOP file",
+                            "zh":  "DESKTOP 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5606,7 +5993,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "URL2 dosyası",
-                            "en":  "URL2 file"
+                            "en":  "URL2 file",
+                            "zh":  "URL2 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5619,7 +6007,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "PEM dosyası",
-                            "en":  "PEM file"
+                            "en":  "PEM file",
+                            "zh":  "PEM 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5632,7 +6021,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "CRT dosyası",
-                            "en":  "CRT file"
+                            "en":  "CRT file",
+                            "zh":  "CRT 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5645,7 +6035,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "CER dosyası",
-                            "en":  "CER file"
+                            "en":  "CER file",
+                            "zh":  "CER 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5658,7 +6049,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "KEY dosyası",
-                            "en":  "KEY file"
+                            "en":  "KEY file",
+                            "zh":  "KEY 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5671,7 +6063,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "CSR dosyası",
-                            "en":  "CSR file"
+                            "en":  "CSR file",
+                            "zh":  "CSR 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5684,7 +6077,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "PFX dosyası",
-                            "en":  "PFX file"
+                            "en":  "PFX file",
+                            "zh":  "PFX 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5697,7 +6091,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "P12 dosyası",
-                            "en":  "P12 file"
+                            "en":  "P12 file",
+                            "zh":  "P12 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5710,7 +6105,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "DER dosyası",
-                            "en":  "DER file"
+                            "en":  "DER file",
+                            "zh":  "DER 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5723,7 +6119,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "TORRENT2 dosyası",
-                            "en":  "TORRENT2 file"
+                            "en":  "TORRENT2 file",
+                            "zh":  "TORRENT2 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5736,7 +6133,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "BAK dosyası",
-                            "en":  "BAK file"
+                            "en":  "BAK file",
+                            "zh":  "备份文件（BAK）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5749,7 +6147,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "TMP dosyası",
-                            "en":  "TMP file"
+                            "en":  "TMP file",
+                            "zh":  "临时文件（TMP）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5762,7 +6161,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "DAT dosyası",
-                            "en":  "DAT file"
+                            "en":  "DAT file",
+                            "zh":  "DAT 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5775,7 +6175,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "BIN dosyası",
-                            "en":  "BIN file"
+                            "en":  "BIN file",
+                            "zh":  "BIN 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5788,7 +6189,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "HEX dosyası",
-                            "en":  "HEX file"
+                            "en":  "HEX file",
+                            "zh":  "HEX 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5801,7 +6203,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "MAPDATA dosyası",
-                            "en":  "MAPDATA file"
+                            "en":  "MAPDATA file",
+                            "zh":  "MAPDATA 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5814,7 +6217,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "SHADER dosyası",
-                            "en":  "SHADER file"
+                            "en":  "SHADER file",
+                            "zh":  "SHADER 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5827,7 +6231,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "FRAG dosyası",
-                            "en":  "FRAG file"
+                            "en":  "FRAG file",
+                            "zh":  "FRAG 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5840,7 +6245,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "VERT dosyası",
-                            "en":  "VERT file"
+                            "en":  "VERT file",
+                            "zh":  "VERT 文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5853,7 +6259,8 @@
         "category":  "special",
         "displayName":  {
                             "tr":  "IPYNB dosyası",
-                            "en":  "IPYNB file"
+                            "en":  "IPYNB file",
+                            "zh":  "Jupyter 笔记本（IPYNB）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5866,7 +6273,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "EXE sistem dosyası",
-                            "en":  "EXE system file"
+                            "en":  "EXE system file",
+                            "zh":  "可执行文件（EXE）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5875,7 +6283,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5883,7 +6292,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "DLL sistem dosyası",
-                            "en":  "DLL system file"
+                            "en":  "DLL system file",
+                            "zh":  "动态链接库（DLL）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5892,7 +6302,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5900,7 +6311,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "SYS sistem dosyası",
-                            "en":  "SYS system file"
+                            "en":  "SYS system file",
+                            "zh":  "系统文件（SYS）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5909,7 +6321,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5917,7 +6330,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "COM sistem dosyası",
-                            "en":  "COM system file"
+                            "en":  "COM system file",
+                            "zh":  "可执行文件（COM）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5926,7 +6340,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5934,7 +6349,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "BAT sistem dosyası",
-                            "en":  "BAT system file"
+                            "en":  "BAT system file",
+                            "zh":  "批处理文件（BAT）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5943,7 +6359,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5951,7 +6368,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "CMD sistem dosyası",
-                            "en":  "CMD system file"
+                            "en":  "CMD system file",
+                            "zh":  "命令脚本（CMD）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5960,7 +6378,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5968,7 +6387,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "MSI sistem dosyası",
-                            "en":  "MSI system file"
+                            "en":  "MSI system file",
+                            "zh":  "Windows 安装包（MSI）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5977,7 +6397,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -5985,7 +6406,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "MSC sistem dosyası",
-                            "en":  "MSC system file"
+                            "en":  "MSC system file",
+                            "zh":  "管理控制台文档（MSC）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -5994,7 +6416,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6002,7 +6425,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "CPL sistem dosyası",
-                            "en":  "CPL system file"
+                            "en":  "CPL system file",
+                            "zh":  "控制面板项（CPL）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6011,7 +6435,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6019,7 +6444,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "SCR sistem dosyası",
-                            "en":  "SCR system file"
+                            "en":  "SCR system file",
+                            "zh":  "屏幕保护程序（SCR）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6028,7 +6454,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6036,7 +6463,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "LNK sistem dosyası",
-                            "en":  "LNK system file"
+                            "en":  "LNK system file",
+                            "zh":  "快捷方式（LNK）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6045,7 +6473,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6053,7 +6482,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "PIF sistem dosyası",
-                            "en":  "PIF system file"
+                            "en":  "PIF system file",
+                            "zh":  "PIF 系统文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6062,7 +6492,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6070,7 +6501,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "URL sistem dosyası",
-                            "en":  "URL system file"
+                            "en":  "URL system file",
+                            "zh":  "Internet 快捷方式（URL）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6079,7 +6511,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6087,7 +6520,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "JOB sistem dosyası",
-                            "en":  "JOB system file"
+                            "en":  "JOB system file",
+                            "zh":  "JOB 系统文件"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6096,7 +6530,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6104,7 +6539,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "OCX sistem dosyası",
-                            "en":  "OCX system file"
+                            "en":  "OCX system file",
+                            "zh":  "ActiveX 控件（OCX）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6113,7 +6549,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     },
     {
@@ -6121,7 +6558,8 @@
         "category":  "locked",
         "displayName":  {
                             "tr":  "DRV sistem dosyası",
-                            "en":  "DRV system file"
+                            "en":  "DRV system file",
+                            "zh":  "驱动程序（DRV）"
                         },
         "defaultKind":  "Open",
         "suggestedApps":  [
@@ -6130,7 +6568,8 @@
         "blocked":  true,
         "riskNote":  {
                          "tr":  "Windows güvenliği ve sistem bütünlüğü nedeniyle yönetilemez.",
-                         "en":  "Cannot be managed due to Windows security and system integrity."
+                         "en":  "Cannot be managed due to Windows security and system integrity.",
+                         "zh":  "为保障 Windows 安全和系统完整性，Runly 无法管理此文件类型。"
                      }
     }
 ]

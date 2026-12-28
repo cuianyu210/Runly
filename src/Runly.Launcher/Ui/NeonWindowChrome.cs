@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Runly.Core;
 using Runly.Core.Theme;
 using System.Runtime.Versioning;
 
@@ -62,6 +63,11 @@ internal static class NeonWindowChrome
     /// </summary>
     internal static nint ResolveSansFont(int height)
     {
+        if (UiLanguage.IsChinese && TryCreateFont("Microsoft YaHei UI", height) is { } chineseFont and not 0)
+        {
+            return chineseFont;
+        }
+
         foreach (var family in TeknesyumTokens.SansChain)
         {
             if (TryCreateFont(family, height) is { } font and not 0)

@@ -5,7 +5,7 @@ internal sealed class ResultDialog : NeonForm
 {
     /// <summary>
     /// Builds and shows the dialog modally. <paramref name="warningHeadline"/> replaces the green
-    /// "✅ İşlem tamamlandı." line: an operation can succeed and still leave something the user must finish or
+    /// completion line: an operation can succeed and still leave something the user must finish or
     /// clean up, and decisions K19/K20 forbid presenting those runs as if nothing were left to do.
     /// </summary>
     public static void Show(
@@ -22,7 +22,7 @@ internal sealed class ResultDialog : NeonForm
 
     private ResultDialog(string title, bool success, IReadOnlyList<string> lines, string? errorMessage, string? warningHeadline)
     {
-        Text = title;
+        Text = Strings.Translate(title);
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -43,8 +43,8 @@ internal sealed class ResultDialog : NeonForm
             Height = Metrics.Row(Palette.H2, 19),
             Font = Palette.H2,
             Text = success
-                ? warned ? "⚠ " + warningHeadline : "✅ İşlem tamamlandı."
-                : "❌ İşlem başarısız oldu.",
+                ? warned ? "⚠ " + warningHeadline : Strings.Get("result.completed")
+                : Strings.Get("result.failed"),
             ForeColor = success
                 ? warned ? Palette.Warning : Palette.Success
                 : Palette.Renk2Text,
@@ -63,7 +63,7 @@ internal sealed class ResultDialog : NeonForm
 
         var closeButton = new NeonButton
         {
-            Text = "Kapat",
+            Text = Strings.Get("close"),
             BackColor = Palette.AppBg,
             DialogResult = DialogResult.OK,
             AutoSize = true,
@@ -97,9 +97,9 @@ internal sealed class ResultDialog : NeonForm
         var text = string.Join(Environment.NewLine, lines);
         if (!string.IsNullOrWhiteSpace(errorMessage))
         {
-            text += Environment.NewLine + Environment.NewLine + "Hata: " + errorMessage;
+            text += Environment.NewLine + Environment.NewLine + Strings.Get("result.error").Replace("{error}", errorMessage, StringComparison.Ordinal);
         }
 
-        return text.Length == 0 ? "(kayıtlı işlem yok)" : text;
+        return text.Length == 0 ? Strings.Get("result.empty") : text;
     }
 }

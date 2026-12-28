@@ -35,13 +35,12 @@ internal static class Program
         s_scale = args.Length > 3 ? int.Parse(args[3], CultureInfo.InvariantCulture) : 100;
         Directory.CreateDirectory(s_outDir);
 
+        // Use the same scale and language initialization as RunlySettings, before any fonts are built.
+        Strings.Language = args.Length > 4 ? args[4] : Runly.Core.UiLanguage.Default;
+        UiScale.Set(s_scale);
         NeonTheme.EnableDarkMode();
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        if (s_scale != 100)
-        {
-            ApplyScale(s_scale);
-        }
 
         LoadTokens();
 
@@ -54,9 +53,9 @@ internal static class Program
             ("sonuc-basari", () => Create("Runly.Settings.Dialogs.ResultDialog", "Kurulum", true, new List<string> { ".py bağlandı", ".ps1 bağlandı" }, null, null)),
             ("sonuc-uyari", () => Create("Runly.Settings.Dialogs.ResultDialog", "Kurulum", true, new List<string> { ".py bağlandı" }, null, "Gezgin yeniden başlatılmalı.")),
             ("sonuc-hata", () => Create("Runly.Settings.Dialogs.ResultDialog", "Kurulum", false, new List<string>(), "Kayıt defterine yazılamadı.", null)),
-            ("mesaj", () => Create("Runly.Settings.NeonMessageDialog", "Seçili uzantı silinsin mi?", "Runly", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1)),
-            ("toplu-teklif", () => Create("Runly.Settings.NeonMessageDialog", "12 uzantı Windows onayı bekliyor.\n\nHepsini tek seferde Runly'ye bağlayan bir PowerShell komutu panoya kopyalanabilir. Komut, PS-SFTA betiğini sabit bir sürümden indirir, SHA256 ile doğrular ve her uzantıyı tek tek atar.\n\nEvet: komutu panoya kopyala\nHayır: Windows ayarlarını aç", "Runly", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1)),
-            ("toplu-kopyalandi", () => Create("Runly.Settings.NeonMessageDialog", "Komut panoya kopyalandı.\n\nBaşlat menüsünden PowerShell'i açın (yönetici gerekmez), Ctrl+V ile yapıştırıp Enter'a basın. Bitince Runly'de durum yenilenir.", "Runly", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1)),
+            ("mesaj", () => Create("Runly.Settings.NeonMessageDialog", Strings.Format("extension.removeConfirm", ".py"), "Runly", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1)),
+            ("toplu-teklif", () => Create("Runly.Settings.NeonMessageDialog", Strings.Get("bulk.offer").Replace("{count}", "12", StringComparison.Ordinal), "Runly", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1)),
+            ("toplu-kopyalandi", () => Create("Runly.Settings.NeonMessageDialog", Strings.Get("bulk.copied"), "Runly", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1)),
             ("uygulama-sec", () => BuildChooseApplication(true)),
             ("uygulama-sec-bos", () => BuildChooseApplication(false)),
             ("sag-menu", () => BuildContextMenu(true)),
@@ -204,16 +203,25 @@ internal static class Program
     private static void MeasureCaption(string screen, Form form)
     {
         var original = form.Text;
+        var itemsField = FindField(form.GetType(), "_captionItems");
         if (!string.IsNullOrEmpty(original))
         {
             var captionHeight = Metrics.CaptionHeight;
             var region = new Rectangle(0, 0, form.ClientSize.Width - (Metrics.CaptionButtonWidth * 3), captionHeight);
+            // Clearing the title also moves the adjacent version link. Keep its original bounds
+            // in both captures; otherwise the version text is mistaken for the title background.
+            var leading = (itemsField?.GetValue(form) as IEnumerable<CaptionItem>)?
+                .Where(item => item.Leading).Select(item => (Item: item, item.Bounds)).ToArray() ?? [];
             MeasureByDiff(screen, form, "başlık: " + Clip(original), "dinlenik", region,
-                () => { form.Text = string.Empty; form.Invalidate(); },
+                () =>
+                {
+                    form.Text = string.Empty;
+                    foreach (var (item, bounds) in leading) item.Bounds = bounds;
+                    form.Invalidate();
+                },
                 () => { form.Text = original; form.Invalidate(); });
         }
 
-        var itemsField = FindField(form.GetType(), "_captionItems");
         var hoverField = FindField(form.GetType(), "_hoverItem");
         if (itemsField?.GetValue(form) is System.Collections.IList items && hoverField is not null)
         {
@@ -665,7 +673,7 @@ internal static class Program
         var store = new ConfigStore(configPath);
         known[typeof(ConfigStore)] = store;
         known[typeof(Runly.Core.Abstractions.IConfigStore)] = store;
-        known[typeof(RunlyConfig)] = store.Load();
+        known[typeof(RunlyConfig)] = store.Load() with { Language = Strings.Language, UiScale = s_scale };
         var logger = new FileLogger(false);
         known[typeof(Runly.Core.Abstractions.ILogger)] = logger;
         return (Form)Resolve(type, known)!;
@@ -710,50 +718,6 @@ internal static class Program
         var selected = items.Where(i => i.Hidden).Select(i => i.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var everywhere = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         return Create("Runly.Settings.Dialogs.ContextMenuDialog", items, selected, everywhere, config);
-    }
-
-    private static void ApplyScale(int percent)
-    {
-        var factor = percent / 100f;
-        var palette = typeof(Palette);
-        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(palette.TypeHandle);
-        foreach (var field in palette.GetFields(Any).Where(f => f.IsStatic && f.FieldType == typeof(Font)))
-        {
-            var font = (Font)field.GetValue(null)!;
-            SetStatic(field, new Font(font.FontFamily, font.Size * factor, font.Style, font.Unit));
-        }
-
-        var metrics = typeof(Metrics);
-        metrics.GetField("s_dpi", Any)!.SetValue(null, (int)Math.Round(96 * factor));
-        metrics.GetField("s_dpiKnown", Any)!.SetValue(null, true);
-        metrics.GetMethod("Prepare", Any)!.Invoke(null, null);
-        metrics.GetField("s_measurementRatio", Any)!.SetValue(null, 1f);
-        ((System.Collections.IDictionary)metrics.GetField("LineHeights", Any)!.GetValue(null)!).Clear();
-
-        void Set(string name, int value) => metrics.GetField(name, Any)!.SetValue(null, value);
-        Set("s_buttonHeight", Metrics.Row(Palette.Body, 13));
-        Set("s_buttonMinHeight", Metrics.Row(Palette.Body, 11));
-        var captionItem = Math.Max(Metrics.Px(24), Metrics.Row(Palette.Body, 10));
-        Set("s_captionItemHeight", captionItem);
-        Set("s_captionHeight", Math.Max(Math.Max(Metrics.Line(Palette.Body), Metrics.Line(Palette.CaptionGlyph)), captionItem) + Metrics.Px(14));
-        Set("s_sectionLabelHeight", Metrics.Row(Palette.LabelFont, 8));
-        Set("s_textBoxHeight", Metrics.Row(Palette.MonoBody, 13));
-        Set("s_groupTitleBand", Metrics.Row(Palette.H3, 15));
-        Set("s_gridRowHeight", Metrics.Row(Palette.MonoBody, 16));
-        Set("s_gridHeaderHeight", Metrics.Row(Palette.H3, 16));
-        Set("s_categoryRowHeight", Math.Max(Metrics.Px(20), Metrics.Line(Palette.Body)) + Metrics.Px(14));
-        Set("s_radioRowHeight", Metrics.Row(Palette.Body, 13));
-    }
-
-    private static void SetStatic(FieldInfo field, object value)
-    {
-        var method = new System.Reflection.Emit.DynamicMethod("set_" + field.Name, null, [typeof(object)], field.DeclaringType!, true);
-        var il = method.GetILGenerator();
-        il.Emit(System.Reflection.Emit.OpCodes.Ldarg_0);
-        il.Emit(System.Reflection.Emit.OpCodes.Castclass, field.FieldType);
-        il.Emit(System.Reflection.Emit.OpCodes.Stsfld, field);
-        il.Emit(System.Reflection.Emit.OpCodes.Ret);
-        ((Action<object>)method.CreateDelegate(typeof(Action<object>)))(value);
     }
 
     private static Form? BuildChooseApplication(bool filled)

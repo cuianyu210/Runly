@@ -22,5 +22,5 @@ Every string shown in Runly Settings lives in this folder, one JSON file per lan
 
 ## Testing
 
-Build and run `RunlySettings.exe`, then use the `TR | EN` switch in the footer. The switch applies
+Build and run `RunlySettings.exe`, then use the `中文 / EN / TR` switch in the title bar. New profiles use Simplified Chinese (`zh`); existing profiles retain their language. The switch applies
 instantly; no restart is needed.

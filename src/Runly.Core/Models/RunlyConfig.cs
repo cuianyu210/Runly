@@ -13,9 +13,9 @@ public sealed record RunlyConfig
     [JsonPropertyName("version")]
     public int Version { get; init; } = CurrentVersion;
 
-    /// <summary>User-interface language; supported values are <c>tr</c> and <c>en</c>.</summary>
+    /// <summary>User-interface language; supported values are <c>zh</c>, <c>tr</c> and <c>en</c>.</summary>
     [JsonPropertyName("language")]
-    public string Language { get; init; } = "tr";
+    public string Language { get; init; } = UiLanguage.Default;
 
     /// <summary>How often the security gate prompts the user.</summary>
     [JsonPropertyName("securityMode")]

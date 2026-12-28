@@ -156,7 +156,7 @@ public sealed class RegistryBackup
 
         if (!File.Exists(regFilePath))
         {
-            throw new FileNotFoundException($"Yedek dosyası bulunamadı: {regFilePath}", regFilePath);
+            throw new FileNotFoundException(UiLanguage.Pick($"Yedek dosyası bulunamadı: {regFilePath}", $"找不到备份文件：{regFilePath}"), regFilePath);
         }
 
         var blocks = RegFileParser.Parse(File.ReadAllText(regFilePath));
@@ -250,7 +250,7 @@ public sealed class RegistryBackup
             var path = RegFileWriter.NormalizeSubKey(raw);
             if (path.Length == 0)
             {
-                throw new ArgumentException("Yedeklenecek anahtar yolu boş olamaz.", nameof(hkcuSubKeys));
+                throw new ArgumentException(UiLanguage.Pick("Yedeklenecek anahtar yolu boş olamaz.", "要备份的注册表项路径不能为空。"), nameof(hkcuSubKeys));
             }
 
             if (!cleaned.Any(existing => existing.Equals(path, StringComparison.OrdinalIgnoreCase)))

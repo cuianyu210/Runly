@@ -70,7 +70,7 @@ public sealed class ShellRegistrar : IShellRegistrar
             var installDir = Path.GetDirectoryName(Path.GetFullPath(exePath));
             if (string.IsNullOrEmpty(installDir))
             {
-                throw new ArgumentException($"'{exePath}' bir klasör içermiyor.", nameof(exePath));
+                throw new ArgumentException(UiLanguage.Pick($"'{exePath}' bir klasör içermiyor.", $"“{exePath}”不包含文件夹路径。"), nameof(exePath));
             }
 
             // 1. Work out which extensions can actually be installed.
@@ -83,14 +83,14 @@ public sealed class ShellRegistrar : IShellRegistrar
 
                 if (!mapping.Enabled)
                 {
-                    skipped.Add(new SkippedExtension { Extension = extension, Reason = "Ayarlarda kapalı." });
+                    skipped.Add(new SkippedExtension { Extension = extension, Reason = UiLanguage.Pick("Ayarlarda kapalı.", "已在设置中禁用。") });
                     disabled.Add(extension);
                     continue;
                 }
 
                 if (RunlyRegistryLayout.IsBlockedExtension(extension))
                 {
-                    skipped.Add(new SkippedExtension { Extension = extension, Reason = "Windows güvenliği nedeniyle yönetilemez." });
+                    skipped.Add(new SkippedExtension { Extension = extension, Reason = UiLanguage.Pick("Windows güvenliği nedeniyle yönetilemez.", "为保障 Windows 安全，无法管理此扩展名。") });
                     continue;
                 }
 
@@ -101,10 +101,10 @@ public sealed class ShellRegistrar : IShellRegistrar
                     {
                         Extension = extension,
                         Reason = mapping.Kind == HandlerKind.Open && string.IsNullOrWhiteSpace(mapping.OpenWith)
-                            ? "Bu uzantı için uygulama seçilmedi."
+                            ? UiLanguage.Pick("Bu uzantı için uygulama seçilmedi.", "尚未为此扩展名选择应用。")
                             : mapping.Kind == HandlerKind.Open
-                                ? $"Uygulama bulunamadı: {mapping.OpenWith}"
-                                : $"Yorumlayıcı bulunamadı: {mapping.Interpreter}",
+                                ? UiLanguage.Pick($"Uygulama bulunamadı: {mapping.OpenWith}", $"找不到应用：{mapping.OpenWith}")
+                                : UiLanguage.Pick($"Yorumlayıcı bulunamadı: {mapping.Interpreter}", $"找不到解释器：{mapping.Interpreter}"),
                     });
                     continue;
                 }
@@ -128,7 +128,7 @@ public sealed class ShellRegistrar : IShellRegistrar
             }
 
             var backupPath = _backup.CreateBackup(backupKeys);
-            actions.Add($"Kayıt defteri yedeği alındı: {backupPath}");
+            actions.Add(UiLanguage.Pick($"Kayıt defteri yedeği alındı: {backupPath}", $"注册表已备份至：{backupPath}"));
 
             var command = $"\"{Path.GetFullPath(exePath)}\"";
             var consoleCommand = $"\"{Path.GetFullPath(consoleExePath)}\"";
@@ -143,8 +143,8 @@ public sealed class ShellRegistrar : IShellRegistrar
             // The path goes into the action text, not just the registry: when associations later point at an
             // executable that no longer exists, the only question worth answering is which install wrote it,
             // and "Uygulama kaydı yazıldı" alone could not answer it.
-            actions.Add($"Uygulama kaydı yazıldı (Birlikte aç listesi, Varsayılan uygulamalar). Başlatıcı: {Path.GetFullPath(exePath)}");
-            actions.Add($"Çalıştırma başlatıcısı: {Path.GetFullPath(consoleExePath)}");
+            actions.Add(UiLanguage.Pick($"Uygulama kaydı yazıldı (Birlikte aç listesi, Varsayılan uygulamalar). Başlatıcı: {Path.GetFullPath(exePath)}", $"已将 Runly 注册到“打开方式”和“默认应用”列表。启动器：{Path.GetFullPath(exePath)}"));
+            actions.Add(UiLanguage.Pick($"Çalıştırma başlatıcısı: {Path.GetFullPath(consoleExePath)}", $"脚本启动器：{Path.GetFullPath(consoleExePath)}"));
 
             foreach (var (extension, mapping, interpreterPath) in candidates)
             {
@@ -176,19 +176,19 @@ public sealed class ShellRegistrar : IShellRegistrar
 
                 if (binding == BindingState.Bound)
                 {
-                    actions.Add($"{extension} → Runly'ye bağlı ✅ (Windows'un etkin seçimi Runly).");
+                    actions.Add(UiLanguage.Pick($"{extension} → Runly'ye bağlı ✅ (Windows'un etkin seçimi Runly).", $"{extension} → 已关联 ✅（Windows 默认使用 Runly 打开）。"));
                 }
                 else if (state.Owner == UserChoiceOwner.OwnedByOther)
                 {
                     actions.Add(
-                        $"{extension} → Windows onayı bekliyor ⚠ — uzantı şu anda {ownerName} ile açılıyor " +
-                        "(\"Birlikte aç\" adımı gerekiyor).");
+                        UiLanguage.Pick($"{extension} → Windows onayı bekliyor ⚠ — uzantı şu anda {ownerName} ile açılıyor " +
+                        "(\"Birlikte aç\" adımı gerekiyor).", $"{extension} → 需在 Windows 中确认 ⚠ 目前使用 {ownerName} 打开。请在“打开方式”中选择 Runly。"));
                 }
                 else
                 {
                     actions.Add(
-                        $"{extension} → Windows onayı bekliyor ⚠ (\"Birlikte aç\" adımı gerekiyor); " +
-                        "kayıtlar yazıldı ama çift tıkta Windows hangi uygulamayı kullanacağını soracak.");
+                        UiLanguage.Pick($"{extension} → Windows onayı bekliyor ⚠ (\"Birlikte aç\" adımı gerekiyor); " +
+                        "kayıtlar yazıldı ama çift tıkta Windows hangi uygulamayı kullanacağını soracak.", $"{extension} → 需在 Windows 中确认 ⚠ 已完成注册，但双击时 Windows 仍会询问打开方式。请在“打开方式”中选择 Runly。"));
                 }
 
                 statuses.Add(new ExtensionStatus
@@ -227,7 +227,7 @@ public sealed class ShellRegistrar : IShellRegistrar
                         RegistryRoot.CurrentUser, RunlyRegistryLayout.ExtensionKey(extension), RegistryValueEntry.DefaultValueName);
                 }
 
-                actions.Add($"{extension} ayarlarda kapalı, Runly bağlantısı kaldırıldı.");
+                actions.Add(UiLanguage.Pick($"{extension} ayarlarda kapalı, Runly bağlantısı kaldırıldı.", $"{extension} 已在设置中禁用，已取消与 Runly 的关联。"));
             }
 
             foreach (var extension in config.Extensions.Keys)
@@ -246,13 +246,13 @@ public sealed class ShellRegistrar : IShellRegistrar
                 }
                 catch (Exception ex)
                 {
-                    actions.Add($"Sağ menü sadeleştirilemedi: {ex.Message}");
+                    actions.Add(UiLanguage.Pick($"Sağ menü sadeleştirilemedi: {ex.Message}", $"无法精简右键菜单：{ex.Message}"));
                 }
             }
 
             // 7. Let Explorer refresh its icons and menus.
             _notifier.AssociationsChanged();
-            actions.Add("Explorer'a dosya ilişkilerinin değiştiği bildirildi.");
+            actions.Add(UiLanguage.Pick("Explorer'a dosya ilişkilerinin değiştiği bildirildi.", "已通知文件资源管理器更新文件关联。"));
 
             return new InstallResult
             {
@@ -272,7 +272,7 @@ public sealed class ShellRegistrar : IShellRegistrar
                 Extensions = statuses,
                 Skipped = skipped,
                 Actions = actions,
-                ErrorMessage = $"Kurulum tamamlanamadı: {ex.Message}",
+                ErrorMessage = UiLanguage.Pick($"Kurulum tamamlanamadı: {ex.Message}", $"安装未完成：{ex.Message}"),
             };
         }
     }
@@ -308,9 +308,9 @@ public sealed class ShellRegistrar : IShellRegistrar
                     {
                         affected.Add(orphan);
                         actions.Add(orphan.Removed
-                            ? $"{extension} → Windows'un \"Birlikte aç\" seçimi (UserChoice) Runly'yi gösteriyordu, silindi."
-                            : $"{extension} → Windows'un \"Birlikte aç\" seçimi (UserChoice) hâlâ Runly'yi gösteriyor ve " +
-                              $"silinemedi ({orphan.FailureReason}). Bu uzantı geçersiz bir uygulamaya bağlı kaldı.");
+                            ? UiLanguage.Pick($"{extension} → Windows'un \"Birlikte aç\" seçimi (UserChoice) Runly'yi gösteriyordu, silindi.", $"{extension} → 已删除指向 Runly 的 Windows“打开方式”设置（UserChoice）。")
+                            : UiLanguage.Pick($"{extension} → Windows'un \"Birlikte aç\" seçimi (UserChoice) hâlâ Runly'yi gösteriyor ve " +
+                              $"silinemedi ({orphan.FailureReason}). Bu uzantı geçersiz bir uygulamaya bağlı kaldı.", $"{extension} → Windows 的“打开方式”设置（UserChoice）仍指向 Runly，无法删除（{orphan.FailureReason}）。此文件关联已失效。"));
                     }
                 }
 
@@ -335,10 +335,10 @@ public sealed class ShellRegistrar : IShellRegistrar
                 {
                     _registry.DeleteValue(
                         RegistryRoot.CurrentUser, RunlyRegistryLayout.ExtensionKey(extension), RegistryValueEntry.DefaultValueName);
-                    actions.Add($"{extension} bağlantısı kaldırıldı (eski değere döndürülmedi, boş bırakıldı).");
+                    actions.Add(UiLanguage.Pick($"{extension} bağlantısı kaldırıldı (eski değere döndürülmedi, boş bırakıldı).", $"已取消 {extension} 的关联，未恢复原设置，目前未关联任何应用。"));
                 }
 
-                actions.Add($"{progId} anahtarı silindi.");
+                actions.Add(UiLanguage.Pick($"{progId} anahtarı silindi.", $"已删除注册表项：{progId}"));
             }
 
             // The cleanup ledger lives under VendorKey, so it has to be replayed before that key goes.
@@ -364,7 +364,7 @@ public sealed class ShellRegistrar : IShellRegistrar
                 {
                     _registry.DeleteKeyTree(RegistryRoot.CurrentUser, key);
                     removed.Add(key);
-                    actions.Add($"{key} anahtarı silindi.");
+                    actions.Add(UiLanguage.Pick($"{key} anahtarı silindi.", $"已删除注册表项：{key}"));
                 }
             }
 
@@ -372,7 +372,7 @@ public sealed class ShellRegistrar : IShellRegistrar
                 RegistryRoot.CurrentUser,
                 RunlyRegistryLayout.RegisteredApplicationsKey,
                 RunlyRegistryLayout.RegisteredApplicationName);
-            actions.Add("Kayıtlı uygulamalar listesinden çıkarıldı.");
+            actions.Add(UiLanguage.Pick("Kayıtlı uygulamalar listesinden çıkarıldı.", "已从注册的应用列表中移除 Runly。"));
 
             // Restoring the backup is deliberately opt-in: .js used to point at WScript.exe (SPEC 9).
             string? restoredPath = null;
@@ -382,17 +382,17 @@ public sealed class ShellRegistrar : IShellRegistrar
 
                 if (restoredPath is null)
                 {
-                    actions.Add("Geri yüklenecek yedek bulunamadı, eski ilişkiler geri getirilmedi.");
+                    actions.Add(UiLanguage.Pick("Geri yüklenecek yedek bulunamadı, eski ilişkiler geri getirilmedi.", "找不到备份，未能还原原有的文件关联。"));
                 }
                 else
                 {
                     _backup.RestoreBackup(restoredPath);
-                    actions.Add($"Yedek geri yüklendi: {restoredPath}");
+                    actions.Add(UiLanguage.Pick($"Yedek geri yüklendi: {restoredPath}", $"已还原备份：{restoredPath}"));
                 }
             }
 
             _notifier.AssociationsChanged();
-            actions.Add("Explorer'a dosya ilişkilerinin değiştiği bildirildi.");
+            actions.Add(UiLanguage.Pick("Explorer'a dosya ilişkilerinin değiştiği bildirildi.", "已通知文件资源管理器更新文件关联。"));
 
             return new UninstallResult
             {
@@ -412,7 +412,7 @@ public sealed class ShellRegistrar : IShellRegistrar
                 RemovedKeys = removed,
                 Actions = actions,
                 AffectedUserChoices = affected,
-                ErrorMessage = $"Kaldırma tamamlanamadı: {ex.Message}",
+                ErrorMessage = UiLanguage.Pick($"Kaldırma tamamlanamadı: {ex.Message}", $"卸载未完成：{ex.Message}"),
             };
         }
     }
@@ -451,7 +451,7 @@ public sealed class ShellRegistrar : IShellRegistrar
             Extension = extension,
             ProgId = state.ProgId ?? RunlyRegistryLayout.ProgIdFor(extension),
             Removed = !stillThere,
-            FailureReason = stillThere ? failure ?? "Windows anahtarın silinmesine izin vermiyor" : null,
+            FailureReason = stillThere ? failure ?? UiLanguage.Pick("Windows anahtarın silinmesine izin vermiyor", "Windows 不允许删除此注册表项") : null,
         };
     }
 
@@ -571,7 +571,7 @@ public sealed class ShellRegistrar : IShellRegistrar
         // console the script can write to and the caller can wait on.
         if (mapping.Kind == HandlerKind.Open)
         {
-            WriteVerb(key, "open", "Runly ile aç", command + " \"%1\" %*");
+            WriteVerb(key, "open", UiLanguage.Pick("Runly ile aç", "用 Runly 打开"), command + " \"%1\" %*");
             return;
         }
 
@@ -580,7 +580,9 @@ public sealed class ShellRegistrar : IShellRegistrar
         // command the double-click already runs.
         var elevated = mapping.RunAsAdmin ?? config.RunAsAdmin;
         var runVerb = elevated ? " --verb runas" : string.Empty;
-        var runLabel = elevated ? "Runly ile yönetici olarak çalıştır" : "Runly ile çalıştır";
+        var runLabel = elevated
+            ? UiLanguage.Pick("Runly ile yönetici olarak çalıştır", "用 Runly 以管理员身份运行")
+            : UiLanguage.Pick("Runly ile çalıştır", "用 Runly 运行");
 
         WriteVerb(key, "open", runLabel, consoleCommand + runVerb + " \"%1\" %*");
         // "Düzenle" is the one Run-side verb that never needs a console: it hands the file to the
@@ -625,7 +627,7 @@ public sealed class ShellRegistrar : IShellRegistrar
         _registry.SetValue(RegistryRoot.CurrentUser, RunlyRegistryLayout.CapabilitiesKey,
             RegistryValueEntry.FromString("ApplicationName", RunlyRegistryLayout.ApplicationName));
         _registry.SetValue(RegistryRoot.CurrentUser, RunlyRegistryLayout.CapabilitiesKey,
-            RegistryValueEntry.FromString("ApplicationDescription", RunlyRegistryLayout.ApplicationDescription));
+            RegistryValueEntry.FromString("ApplicationDescription", UiLanguage.Pick(RunlyRegistryLayout.ApplicationDescription, "双击即可运行脚本文件")));
 
         foreach (var extension in extensions)
         {

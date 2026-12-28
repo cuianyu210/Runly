@@ -26,8 +26,24 @@ public sealed class ConfigStoreTests : IDisposable
         var config = store.Load();
 
         Assert.True(File.Exists(_configPath));
+        Assert.Equal("zh", config.Language);
         Assert.Equal(SecurityMode.TrustOnFirstUse, config.SecurityMode);
         Assert.Equal(14, config.Extensions.Count);
+    }
+
+    [Theory]
+    [InlineData("tr")]
+    [InlineData("en")]
+    [InlineData("zh")]
+    public void SaveThenLoad_PreservesLanguageAndLiteralCommand(string language)
+    {
+        var store = new ConfigStore(_configPath);
+        store.Save(DefaultConfig.Create() with { Language = language, EditorCommand = "Save" });
+        var config = store.Load();
+
+        Assert.Equal(language, config.Language);
+        Assert.Equal("Save", config.EditorCommand);
+        Assert.Equal(DefaultConfig.ScriptThenArgs, config.Extensions[".js"].Args);
     }
 
     [Fact]

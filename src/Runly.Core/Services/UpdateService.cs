@@ -157,7 +157,7 @@ public sealed partial class UpdateService
             using var response = Get(release.ChecksumUrl, cancellation);
             using var reader = new StreamReader(response.Content.ReadAsStream(cancellation));
             var expected = ParseChecksum(reader.ReadToEnd())
-                ?? throw new InvalidDataException("Yayımlanan sha256 okunamadı.");
+                ?? throw new InvalidDataException(UiLanguage.Pick("Yayımlanan sha256 okunamadı.", "无法读取发布的 SHA-256 校验值。"));
             VerifyChecksum(archive, expected);
         }
 
@@ -185,7 +185,7 @@ public sealed partial class UpdateService
         if (!string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture,
-                "sha256 uyuşmadı: beklenen {0}, inen {1}.", expected.ToLowerInvariant(), actual));
+                UiLanguage.Pick("sha256 uyuşmadı: beklenen {0}, inen {1}.", "SHA-256 校验失败。预期值：{0}，下载文件的实际值：{1}。"), expected.ToLowerInvariant(), actual));
         }
     }
 
@@ -196,7 +196,7 @@ public sealed partial class UpdateService
         {
             if (!File.Exists(Path.Combine(package, required)))
             {
-                throw new InvalidDataException(required + " pakette yok.");
+                throw new InvalidDataException(UiLanguage.Pick(required + " pakette yok.", $"安装包中缺少 {required}。"));
             }
         }
     }

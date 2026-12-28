@@ -5,6 +5,7 @@ internal sealed record CatalogSearchRow(
     string NormalizedExtension,
     string ExtensionLower,
     string DisplayNameEnLower,
+    string DisplayNameZhLower,
     string[] SuggestedAppsLower);
 
 internal static class CatalogSearchIndex
@@ -46,6 +47,7 @@ internal static class CatalogSearchIndex
                 Core.Models.RunlyConfig.NormalizeExtension(entry.Extension),
                 entry.Extension.ToLowerInvariant(),
                 entry.DisplayName.En.ToLowerInvariant(),
+                entry.DisplayName.In("zh").ToLowerInvariant(),
                 Array.ConvertAll(entry.SuggestedApps, app => app.ToLowerInvariant()));
             byExtension.TryAdd(entry.Extension, entry);
         }

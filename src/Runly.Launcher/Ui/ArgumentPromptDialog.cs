@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Runly.Core;
 using Runly.Core.Abstractions;
 
 namespace Runly.Launcher.Ui;
@@ -55,7 +56,7 @@ internal static unsafe class ArgumentPromptDialog
         var window = NativeMethods.CreateWindowExW(
             NativeMethods.WsExDlgModalFrame | NativeMethods.WsExControlParent,
             ClassName,
-            Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + " — Argümanlarla çalıştır",
+            Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + UiLanguage.Pick(" — Argümanlarla çalıştır", " — 带参数运行"),
             NativeMethods.WsPopup | NativeMethods.WsThickFrame | NativeMethods.WsSysMenu |
             NativeMethods.WsMinimizeBox | NativeMethods.WsMaximizeBox,
             0, 0, 100, 100,
@@ -164,7 +165,7 @@ internal static unsafe class ArgumentPromptDialog
         int Scale(int value) => NeonWindowChrome.Scale(value, dpi);
 
         var label = NativeMethods.CreateWindowExW(
-            0, "STATIC", $"\"{scriptFileName}\" dosyasına verilecek argümanlar:",
+            0, "STATIC", UiLanguage.Pick($"\"{scriptFileName}\" dosyasına verilecek argümanlar:", $"传递给“{scriptFileName}”的参数："),
             NativeMethods.WsChild | NativeMethods.WsVisible,
             Scale(12), Scale(48), Scale(400), Scale(20),
             window, 0, instance, 0);
@@ -177,14 +178,14 @@ internal static unsafe class ArgumentPromptDialog
             window, 0, instance, 0);
 
         s_okHandle = NativeMethods.CreateWindowExW(
-            0, "BUTTON", "Çalıştır",
+            0, "BUTTON", UiLanguage.Pick("Çalıştır", "运行"),
             NativeMethods.WsChild | NativeMethods.WsVisible | NativeMethods.WsTabStop |
             NativeMethods.BsDefPushButton | NativeMethods.BsOwnerDraw,
             Scale(232), Scale(108), Scale(88), Scale(28),
             window, NativeMethods.IdOk, instance, 0);
 
         s_cancelHandle = NativeMethods.CreateWindowExW(
-            0, "BUTTON", "İptal",
+            0, "BUTTON", UiLanguage.Pick("İptal", "取消"),
             NativeMethods.WsChild | NativeMethods.WsVisible | NativeMethods.WsTabStop | NativeMethods.BsOwnerDraw,
             Scale(328), Scale(108), Scale(84), Scale(28),
             window, NativeMethods.IdCancel, instance, 0);
@@ -269,7 +270,7 @@ internal static unsafe class ArgumentPromptDialog
                 if (item.HwndItem == s_okHandle || item.HwndItem == s_cancelHandle)
                 {
                     var focused = (item.ItemState & NativeMethods.OdsFocus) != 0;
-                    var text = item.HwndItem == s_okHandle ? "Çalıştır" : "İptal";
+                    var text = item.HwndItem == s_okHandle ? UiLanguage.Pick("Çalıştır", "运行") : UiLanguage.Pick("İptal", "取消");
                     NeonWindowChrome.DrawNeonButton(item.Hdc, item.RcItem, text, primary: item.HwndItem == s_okHandle, focused);
                     return 1;
                 }

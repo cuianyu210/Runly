@@ -96,7 +96,7 @@ public sealed class UserChoiceInspector
 
         if (progId.StartsWith("AppX", StringComparison.OrdinalIgnoreCase))
         {
-            return StoreAppName;
+            return UiLanguage.Pick(StoreAppName, "Microsoft Store 应用");
         }
 
         // Classic ProgIDs carry their label in the default value.

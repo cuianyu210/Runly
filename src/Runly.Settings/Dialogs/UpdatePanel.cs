@@ -70,7 +70,7 @@ internal sealed class UpdatePanel : NeonForm
         _progressRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         _bar = new NeonProgressBar { Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = new Padding(0, 0, Metrics.Px(TeknesyumTokens.Space3), 0) };
         _percent = new Label { AutoSize = true, Anchor = AnchorStyles.Right, ForeColor = Palette.Renk1, Font = Palette.MonoBody, Margin = Padding.Empty };
-        _bar.DisplayChanged += (_, _) => _percent.Text = "%" + Math.Floor(_bar.Displayed).ToString(CultureInfo.InvariantCulture);
+        _bar.DisplayChanged += (_, _) => _percent.Text = FormatPercent(_bar.Displayed);
         _progressRow.Controls.Add(_bar, 0, 0);
         _progressRow.Controls.Add(_percent, 1, 0);
         layout.Controls.Add(_progressRow, 0, 2);
@@ -101,6 +101,9 @@ internal sealed class UpdatePanel : NeonForm
         _controller.Changed += OnChanged;
         Render();
     }
+
+    private static string FormatPercent(double value) =>
+        Strings.Get("update.percent").Replace("{percent}", Math.Floor(value).ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal);
 
     private void OnChanged(object? sender, EventArgs e)
     {
@@ -158,7 +161,7 @@ internal sealed class UpdatePanel : NeonForm
         }
 
         _percent.ForeColor = stage is UpdateStage.Ready or UpdateStage.Restarting ? Palette.Success : Palette.Renk1;
-        _percent.Text = "%" + Math.Floor(_bar.Displayed).ToString(CultureInfo.InvariantCulture);
+        _percent.Text = FormatPercent(_bar.Displayed);
     }
 
     protected override void Dispose(bool disposing)

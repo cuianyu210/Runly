@@ -8,7 +8,7 @@ internal sealed class UninstallConfirmDialog : NeonForm
     /// <summary>Creates the dialog; call <see cref="Form.ShowDialog()"/> and read <see cref="RestoreBackup"/> on <see cref="DialogResult.Yes"/>.</summary>
     public UninstallConfirmDialog()
     {
-        Text = "Runly'yi kaldır";
+        Text = Strings.Get("uninstall.title");
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -37,7 +37,7 @@ internal sealed class UninstallConfirmDialog : NeonForm
 
         var question = new Label
         {
-            Text = "Runly'yi sistemden kaldırmak istediğinize emin misiniz? Bu, Runly'nin yazdığı tüm dosya ilişkilerini siler.",
+            Text = Strings.Get("uninstall.question"),
             AutoSize = true,
             ForeColor = Palette.TextBody,
             MaximumSize = new Size(contentWidth, 0),
@@ -46,7 +46,7 @@ internal sealed class UninstallConfirmDialog : NeonForm
 
         _restoreBackupCheck = new NeonCheckBox
         {
-            Text = "Yedeği de geri yükle",
+            Text = Strings.Get("uninstall.restoreBackup"),
             BackColor = Palette.AppBg,
             Checked = false,
             AutoSize = true,
@@ -54,7 +54,7 @@ internal sealed class UninstallConfirmDialog : NeonForm
 
         var explanation = new Label
         {
-            Text = "Kapalı bırakırsanız bu uzantılar ilişkisiz kalır — \".js\" eski \"WScript\" davranışına dönmez.",
+            Text = Strings.Get("uninstall.noRestore"),
             ForeColor = Palette.TextDim,
             AutoSize = true,
             MaximumSize = new Size(contentWidth, 0),
@@ -75,8 +75,8 @@ internal sealed class UninstallConfirmDialog : NeonForm
             BackColor = Color.Transparent,
         };
 
-        var cancelButton = new NeonButton { Text = "Vazgeç", Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
-        var removeButton = new NeonButton { Text = "Kaldır", Primary = true, BackColor = Palette.AppBg, DialogResult = DialogResult.Yes, AutoSize = true };
+        var cancelButton = new NeonButton { Text = Strings.Get("cancel"), Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
+        var removeButton = new NeonButton { Text = Strings.Get("uninstall"), Primary = true, BackColor = Palette.AppBg, DialogResult = DialogResult.Yes, AutoSize = true };
 
         buttonPanel.Controls.Add(cancelButton);
         buttonPanel.Controls.Add(removeButton);

@@ -1,9 +1,10 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Runly.Settings;
 
 namespace Runly.Core.Tests;
 
-/// <summary>Keeps the two shipped UI dictionaries interchangeable: same keys, same placeholders.</summary>
+/// <summary>Keeps all shipped UI dictionaries interchangeable: same keys, same placeholders.</summary>
 public sealed partial class LocaleCatalogTests
 {
     [GeneratedRegex(@"\{[a-zA-Z]+\}")]
@@ -15,6 +16,39 @@ public sealed partial class LocaleCatalogTests
             "..", "..", "..", "..", "..", "src", "Runly.Settings", "locale", language + ".json"));
         return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))!;
     }
+
+    [Fact]
+    public void ChineseResources_AreEmbeddedWithTheSameKeysAndPlaceholders()
+    {
+        var en = Load("en");
+        var zh = Load("zh");
+        Assert.Equal(en.Keys.ToArray(), zh.Keys.ToArray());
+        Assert.Contains("zh", Strings.Languages);
+        Assert.Equal("请我喝杯咖啡", Strings.GetIn("zh", "sig.support"));
+        foreach (var (key, source) in en)
+        {
+            var translated = zh[key];
+            Assert.False(string.IsNullOrWhiteSpace(translated), key);
+            Assert.Equal(translated, Strings.GetIn("zh", key));
+            Assert.Equal(Placeholder().Matches(source).Select(m => m.Value).Order(),
+                         Placeholder().Matches(translated).Select(m => m.Value).Order());
+            if (source.Contains("{0}", StringComparison.Ordinal))
+            {
+                Assert.Equal(System.Text.CompositeFormat.Parse(source).MinimumArgumentCount,
+                             System.Text.CompositeFormat.Parse(translated).MinimumArgumentCount);
+                Assert.Equal(Numbered().Matches(source).Select(m => m.Value).Order(),
+                             Numbered().Matches(translated).Select(m => m.Value).Order());
+            }
+            if (key.EndsWith(".filter", StringComparison.Ordinal))
+            {
+                Assert.Equal(source.Split('|').Where((_, i) => i % 2 == 1),
+                             translated.Split('|').Where((_, i) => i % 2 == 1));
+            }
+        }
+    }
+
+    [GeneratedRegex(@"\{\d+\}")]
+    private static partial Regex Numbered();
 
     [Fact]
     public void BothLanguages_ShareTheSameKeys()

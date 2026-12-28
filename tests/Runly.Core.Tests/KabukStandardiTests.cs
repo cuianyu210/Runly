@@ -62,7 +62,7 @@ public class KabukStandardiTests
     public void EtiketDosyalariAnaDerlemeyeGomulur()
     {
         var project = File.ReadAllLines(Path.Combine(Root, "src", "Runly.Settings", "Runly.Settings.csproj"));
-        foreach (var code in new[] { "tr", "en" })
+        foreach (var code in new[] { "tr", "en", "zh" })
         {
             var line = Assert.Single(project, l => l.Contains($"Runly.Settings.labels.{code}.json"));
             Assert.Contains("WithCulture=\"false\"", line);

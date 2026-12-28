@@ -37,6 +37,49 @@ $T = if ((Get-UICulture).TwoLetterISOLanguageName -eq "tr") {
         guide = "K\u0131lavuz: https://github.com/Teknesyum/Runly/blob/main/README.tr.md"
         opened = "Runly Ayarlar\u0131 a\u00e7\u0131ld\u0131. Kullanaca\u011f\u0131n betik uzant\u0131lar\u0131n\u0131 se\u00e7."
         pick = "Runly'nin kurulaca\u011f\u0131 klas\u00f6r\u00fc se\u00e7"
+        shortcutDescription = "Runly Settings"; percentFormat = "%{0}"
+    }
+} elseif ((Get-UICulture).TwoLetterISOLanguageName -eq "zh") {
+    @{
+        title = "Runly"
+        accent = " \u5b89\u88c5"
+        step0 = "\u6b63\u5728\u67e5\u627e\u53d1\u5e03\u7248\u672c"
+        step1 = "\u6b63\u5728\u4e0b\u8f7d\u8f6f\u4ef6\u5305"
+        step2 = "\u6b63\u5728\u9a8c\u8bc1\u8f6f\u4ef6\u5305"
+        step3 = "\u6b63\u5728\u590d\u5236\u6587\u4ef6"
+        step4 = "\u6b63\u5728\u521b\u5efa\u5feb\u6377\u65b9\u5f0f"
+        place = "\u5b89\u88c5\u4f4d\u7f6e"
+        change = "\u66f4\u6539"
+        install = "\u5b89\u88c5"
+        installing = "\u6b63\u5728\u5b89\u88c5"
+        close = "\u5173\u95ed"
+        open = "\u6253\u5f00 Runly"
+        retry = "\u91cd\u8bd5"
+        ready = "\u5df2\u51c6\u5907\u597d\u5b89\u88c5\u3002\u65e0\u9700\u7ba1\u7406\u5458\u6743\u9650\uff0c\u4ec5\u4e3a\u5f53\u524d\u7528\u6237\u5b89\u88c5\u3002"
+        rehearsal = "\u6f14\u7ec3\u6a21\u5f0f\uff1a\u5b89\u88c5\u5230\u4e34\u65f6\u6587\u4ef6\u5939\uff0c\u4e0d\u521b\u5efa\u5feb\u6377\u65b9\u5f0f\u3002"
+        rehearsalIgnored = "\u6f14\u7ec3\u6a21\u5f0f\u4f1a\u5ffd\u7565 -InstallPath\uff08{0}\uff09\uff0c\u5b89\u88c5\u76ee\u6807\u4e3a\u4e34\u65f6\u6587\u4ef6\u5939\u3002"
+        done = "\u5b89\u88c5\u5b8c\u6210\u3002"
+        failed = "\u5b89\u88c5\u5df2\u4e2d\u6b62\uff1a{0}"
+        localBuild = "\u6b63\u5728\u4f7f\u7528\u672c\u5730\u6784\u5efa\uff1a{0}"
+        found = "\u6700\u65b0\u53d1\u5e03\u7248\u672c\uff1a{0}"
+        noPackage = "\u6700\u65b0\u53d1\u5e03\u7248\u672c\u4e2d\u6ca1\u6709 Windows x64 \u8f6f\u4ef6\u5305\u3002"
+        downloaded = "\u5df2\u4e0b\u8f7d {0}\uff08{1} MB\uff09"
+        skipLocal = "\u4f7f\u7528\u672c\u5730\u6784\u5efa\uff0c\u5df2\u8df3\u8fc7\u4e0b\u8f7d"
+        verified = "SHA-256 \u9a8c\u8bc1\u901a\u8fc7"
+        noChecksum = "\u6b64\u7248\u672c\u672a\u63d0\u4f9b .sha256 \u6587\u4ef6\uff0c\u672a\u8fdb\u884c\u9a8c\u8bc1"
+        badChecksum = "\u65e0\u6cd5\u8bfb\u53d6\u53d1\u5e03\u7684 sha256 \u6821\u9a8c\u503c\u3002"
+        mismatch = "sha256 \u4e0d\u5339\u914d\uff1a\u9884\u671f\u4e3a {0}\uff0c\u4e0b\u8f7d\u5f97\u5230 {1}\u3002\u5b89\u88c5\u5df2\u4e2d\u6b62\u3002"
+        missing = "\u8f6f\u4ef6\u5305\u4e2d\u7f3a\u5c11 {0}\u3002"
+        running = "Runly \u6b63\u5728\u8fd0\u884c\u3002\u8bf7\u5173\u95ed\u540e\u91cd\u8bd5\u3002"
+        notEmpty = "\u6240\u9009\u6587\u4ef6\u5939\u4e0d\u4e3a\u7a7a\uff0c\u4e14\u4e0d\u662f Runly \u7684\u5b89\u88c5\u6587\u4ef6\u5939\uff1a{0}"
+        copied = "\u5df2\u5b89\u88c5\u5230\uff1a{0}"
+        shortcut = "\u684c\u9762\u5feb\u6377\u65b9\u5f0f\uff1a{0}"
+        noShortcut = "\u6f14\u7ec3\u6a21\u5f0f\uff1a\u672a\u521b\u5efa\u5feb\u6377\u65b9\u5f0f"
+        guide = "\u4f7f\u7528\u6307\u5357\uff1ahttps://github.com/Teknesyum/Runly#readme"
+        opened = "\u5df2\u6253\u5f00 Runly \u8bbe\u7f6e\u3002\u8bf7\u9009\u62e9\u8981\u542f\u7528\u7684\u811a\u672c\u6269\u5c55\u540d\u3002"
+        pick = "\u9009\u62e9 Runly \u7684\u5b89\u88c5\u6587\u4ef6\u5939"
+        shortcutDescription = "Runly \u8bbe\u7f6e"
+        percentFormat = "{0}%"
     }
 } else {
     @{
@@ -63,6 +106,7 @@ $T = if ((Get-UICulture).TwoLetterISOLanguageName -eq "tr") {
         guide = "Guide: https://github.com/Teknesyum/Runly#readme"
         opened = "Runly Settings opened. Choose the script extensions you want to enable."
         pick = "Choose the folder to install Runly into"
+        shortcutDescription = "Runly Settings"; percentFormat = "%{0}"
     }
 }
 foreach ($key in @($T.Keys)) { $T[$key] = [regex]::Unescape($T[$key]) }
@@ -241,7 +285,7 @@ $work = {
             $shortcut.TargetPath = $settingsExe
             $shortcut.WorkingDirectory = $installPath
             $shortcut.IconLocation = "$settingsExe,0"
-            $shortcut.Description = "Runly Settings"
+            $shortcut.Description = $T.shortcutDescription
             $shortcut.Save()
             Say ($T.shortcut -f $shortcutPath)
         }
@@ -447,7 +491,7 @@ $form.Add_Paint({
         [Windows.Forms.TextRenderer]::DrawText($g, $T["step$i"], $F.Body, (New-Object Drawing.Rectangle(54, $y, ($w - 78), 24)), $labelColor, $left)
     }
 
-    $percentText = "%" + [string][math]::Floor($Anim.Shown)
+    $percentText = $T.percentFormat -f [math]::Floor($Anim.Shown)
     $sentence = switch ($S.State) {
         "idle" { "" }
         "done" { $T.done }

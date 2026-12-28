@@ -1,4 +1,5 @@
 using System.Globalization;
+using Runly.Core;
 using Runly.Core.Models;
 
 namespace Runly.Launcher.Ui;
@@ -24,7 +25,7 @@ internal static class ConsoleWaiter
 
         var line = string.Format(
             CultureInfo.InvariantCulture,
-            "--- Çıkış kodu: {0} ({1:F1} sn) — kapatmak için bir tuşa basın ---",
+            UiLanguage.Pick("--- Çıkış kodu: {0} ({1:F1} sn) — kapatmak için bir tuşa basın ---", "--- 退出代码：{0}（耗时 {1:F1} 秒）— 按任意键关闭 ---"),
             exitCode,
             elapsed.TotalSeconds);
 

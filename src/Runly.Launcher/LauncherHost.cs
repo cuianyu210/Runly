@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.Versioning;
 using System.Text;
+using Runly.Core;
 using Runly.Core.Abstractions;
 using Runly.Core.Models;
 using Runly.Core.Paths;
@@ -26,6 +27,7 @@ internal static class LauncherHost
     /// <summary>Runs the launcher on behalf of one of the two entry-point assemblies.</summary>
     internal static int Main(string[] args, LauncherSurface surface)
     {
+        UiLanguage.Current = UiLanguage.Default;
         s_surface = surface;
         UseUtf8Console();
 
@@ -50,6 +52,7 @@ internal static class LauncherHost
 
         var configStore = new ConfigStore();
         var config = configStore.Load();
+        UiLanguage.Current = config.Language;
 
         s_logger = new FileLogger(config.LogEnabled);
         var dialogs = new TaskDialogInterop(s_logger);
@@ -76,7 +79,7 @@ internal static class LauncherHost
                                       or UnauthorizedAccessException or ArgumentException)
         {
             s_logger.Error($"Script okunamadı: {request.ScriptPath}", ex);
-            dialogs.ShowError("Dosya açılamadı", $"\"{request.ScriptPath}\" okunamadı.\n\n{ex.Message}");
+            dialogs.ShowError(UiLanguage.Pick("Dosya açılamadı", "无法打开文件"), UiLanguage.Pick($"\"{request.ScriptPath}\" okunamadı.\n\n{ex.Message}", $"无法读取“{request.ScriptPath}”。\n\n{ex.Message}"));
             return ExitCode.UsageError;
         }
 
@@ -135,8 +138,8 @@ internal static class LauncherHost
         if (string.IsNullOrWhiteSpace(mapping.OpenWith))
         {
             var openSettings = dialogs.AskOpenSettings(
-                "Uygulama seçilmedi",
-                $"\"{file.Extension}\" uzantısı için açılacak uygulama seçilmedi.",
+                UiLanguage.Pick("Uygulama seçilmedi", "尚未选择应用"),
+                UiLanguage.Pick($"\"{file.Extension}\" uzantısı için açılacak uygulama seçilmedi.", $"尚未选择用于打开 {file.Extension} 文件的应用。"),
                 file.FileName);
             if (openSettings) TryStartSettings(file.Extension);
             return ExitCode.NoInterpreter;
@@ -163,11 +166,11 @@ internal static class LauncherHost
 
         var message = result switch
         {
-            OpenLaunchResult.InvalidExecutable => "Seçilen yol geçerli, mutlak bir .exe yolu değil.",
-            OpenLaunchResult.Recursive => "Runly kendisini dosya açma uygulaması olarak çağıramaz.",
-            _ => $"Seçilen uygulama bulunamadı veya başlatılamadı:\n{mapping.OpenWith}",
+            OpenLaunchResult.InvalidExecutable => UiLanguage.Pick("Seçilen yol geçerli, mutlak bir .exe yolu değil.", "所选路径不是有效的 .exe 绝对路径。"),
+            OpenLaunchResult.Recursive => UiLanguage.Pick("Runly kendisini dosya açma uygulaması olarak çağıramaz.", "Runly 不能调用自身来打开文件。"),
+            _ => UiLanguage.Pick($"Seçilen uygulama bulunamadı veya başlatılamadı:\n{mapping.OpenWith}", $"找不到所选应用，或无法启动它：\n{mapping.OpenWith}"),
         };
-        dialogs.ShowError("Uygulama açılamadı", message);
+        dialogs.ShowError(UiLanguage.Pick("Uygulama açılamadı", "无法启动应用"), message);
         return ExitCode.NoInterpreter;
     }
 
@@ -233,8 +236,8 @@ internal static class LauncherHost
         {
             s_logger.Error("trust.json yazılamadı, güven kalıcı olmadı.", ex);
             dialogs.ShowError(
-                "Güven kaydedilemedi",
-                $"Seçiminiz \"{trustStore.TrustPath}\" dosyasına yazılamadı, bu yüzden bir dahaki sefere yine sorulacak.\n\n{ex.Message}");
+                UiLanguage.Pick("Güven kaydedilemedi", "无法保存信任设置"),
+                UiLanguage.Pick($"Seçiminiz \"{trustStore.TrustPath}\" dosyasına yazılamadı, bu yüzden bir dahaki sefere yine sorulacak.\n\n{ex.Message}", $"无法将您的选择写入“{trustStore.TrustPath}”，下次仍会询问。\n\n{ex.Message}"));
         }
     }
 
@@ -284,19 +287,19 @@ internal static class LauncherHost
 
         s_logger.Error($"Hiçbir editör açılamadı: {script.Path}");
         dialogs.ShowError(
-            "Editör açılamadı",
-            $"\"{config.EditorCommand}\" ve \"{EditorLauncher.FallbackEditor}\" başlatılamadı. Ayarlardan başka bir editör seçebilirsiniz.");
+            UiLanguage.Pick("Editör açılamadı", "无法启动编辑器"),
+            UiLanguage.Pick($"\"{config.EditorCommand}\" ve \"{EditorLauncher.FallbackEditor}\" başlatılamadı. Ayarlardan başka bir editör seçebilirsiniz.", $"无法启动“{config.EditorCommand}”和“{EditorLauncher.FallbackEditor}”。您可以在设置中选择其他编辑器。"));
         return ExitCode.ScriptFailed;
     }
 
     private static int ReportMissingInterpreter(ScriptInfo script, TaskDialogInterop dialogs)
     {
-        var extension = script.Extension.Length == 0 ? "(uzantısız)" : script.Extension;
+        var extension = script.Extension.Length == 0 ? UiLanguage.Pick("(uzantısız)", "（无扩展名）") : script.Extension;
         s_logger.Warn($"Yorumlayıcı çözülemedi: {extension} — {script.Path}");
 
         var openSettings = dialogs.AskOpenSettings(
-            "Yorumlayıcı bulunamadı",
-            $"\"{extension}\" için yorumlayıcı ayarlı değil ya da kurulu değil.",
+            UiLanguage.Pick("Yorumlayıcı bulunamadı", "找不到解释器"),
+            UiLanguage.Pick($"\"{extension}\" için yorumlayıcı ayarlı değil ya da kurulu değil.", $"尚未设置或安装用于运行 {extension} 文件的解释器。"),
             script.FileName);
 
         if (openSettings)
@@ -329,7 +332,7 @@ internal static class LauncherHost
         if (s_surface == LauncherSurface.Gui)
         {
             var body = error is null ? CommandLineParser.UsageText : error + "\n\n" + CommandLineParser.UsageText;
-            Dialogs().ShowError(Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + " nasıl kullanılır", body);
+            Dialogs().ShowError(Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + UiLanguage.Pick(" nasıl kullanılır", " 使用方法"), body);
             return ExitCode.UsageError;
         }
 
@@ -345,7 +348,7 @@ internal static class LauncherHost
         if (!Console.IsOutputRedirected && !Console.IsInputRedirected)
         {
             Console.WriteLine();
-            Console.WriteLine("Kapatmak için bir tuşa basın...");
+            Console.WriteLine(UiLanguage.Pick("Kapatmak için bir tuşa basın...", "按任意键关闭…"));
             try
             {
                 Console.ReadKey(intercept: true);
@@ -392,7 +395,7 @@ internal static class LauncherHost
         }
     }
 
-    // SPEC 11: nothing is swallowed. The stack trace goes to the log, the user sees a Turkish message.
+    // SPEC 11: nothing is swallowed. The stack trace goes to the log; the user sees a localized message.
     private static int HandleUnexpected(Exception ex)
     {
         try
@@ -404,14 +407,14 @@ internal static class LauncherHost
             // Logging must never mask the original failure.
         }
 
-        var body = $"{ex.Message}\n\nAyrıntılar günlüğe yazıldı:\n{RunlyPaths.LogPath}";
+        var body = UiLanguage.Pick($"{ex.Message}\n\nAyrıntılar günlüğe yazıldı:\n{RunlyPaths.LogPath}", $"{ex.Message}\n\n详细信息已写入日志：\n{RunlyPaths.LogPath}");
         if (s_dialogs is not null || s_surface == LauncherSurface.Gui)
         {
-            Dialogs().ShowError(Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + " beklenmedik bir hatayla karşılaştı", body);
+            Dialogs().ShowError(Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + UiLanguage.Pick(" beklenmedik bir hatayla karşılaştı", " 发生意外错误"), body);
         }
         else
         {
-            Console.Error.WriteLine($"Runly beklenmedik bir hatayla karşılaştı: {body}");
+            Console.Error.WriteLine(UiLanguage.Pick($"Runly beklenmedik bir hatayla karşılaştı: {body}", $"Runly 发生意外错误：{body}"));
         }
 
         return ExitCode.ScriptFailed;

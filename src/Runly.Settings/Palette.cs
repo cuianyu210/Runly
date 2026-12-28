@@ -81,7 +81,9 @@ internal static class Palette
 
     private static readonly InstalledFontCollection s_installed = new();
 
-    public static readonly FontFamily SansFamily = ResolveFamily(TeknesyumTokens.SansChain);
+    public static readonly FontFamily SansFamily = Core.UiLanguage.IsChinese
+        ? ResolveFamily("Microsoft YaHei UI", "微软雅黑 UI", "Microsoft YaHei", "微软雅黑", "Segoe UI")
+        : ResolveFamily(TeknesyumTokens.SansChain);
     public static readonly FontFamily MonoFamily = ResolveFamily(TeknesyumTokens.MonoChain);
 
     // The token type scale is in design pixels; at 96 dpi a point is 4/3 of a pixel. WinForms has no 600

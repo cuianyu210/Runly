@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runly 使用说明</title>
+<style>
+  :root { color-scheme: light dark; font: 17px/1.8 "Microsoft YaHei UI", system-ui, sans-serif; }
+  body { max-width: 44rem; margin: auto; padding: 2rem 6vw 4rem; }
+  h1, h2 { line-height: 1.4; }
+  h2 { margin-top: 2em; font-size: 1.23rem; }
+  li + li { margin-top: .5em; }
+  code, kbd { font: .94em/1.6 Consolas, monospace; overflow-wrap: anywhere; background: #80808020; padding: .12em .28em; border-radius: .2em; }
+  aside { border-left: 3px solid #439ae1; padding-left: 1em; }
+  footer { margin-top: 2rem; padding-top: 1em; border-top: 1px solid #80808050; }
+</style>
+<main>
+<h1>Runly 使用说明</h1>
+<p>Runly 可以让 Windows 在双击文件时，按文件类型打开应用或运行脚本。两种方式的区别在于：<strong>打开</strong>会把文件交给所选应用，<strong>运行</strong>会执行脚本里的命令。</p>
+<h2>第一次使用</h2>
+<ol>
+  <li>将压缩包完整解压到准备长期保留的文件夹，打开 <code>RunlySettings.exe</code>。请保留同一目录下的 <code>Runly.exe</code>、<code>RunlyConsole.exe</code> 和其他文件。</li>
+  <li>在搜索框输入扩展名、文件类型或应用名，例如 <code>.md</code>、<code>脚本</code> 或 <code>notepad</code>。按 <kbd>Esc</kbd> 清空搜索。</li>
+  <li>先检查“启用”列，只勾选希望由 Runly 管理的类型。双击一行选择应用或解释器，检查“类型”列是“打开”还是“运行”。例如，阅读 Markdown 文件选“打开”，执行 Python 脚本选“运行”。</li>
+  <li>点击“保存”保留配置，再点击“安装 / 更新”将关联写入 Windows。如果状态为“未找到”，先检查所选程序是否已安装、路径是否正确。</li>
+</ol>
+<aside>Runly 不附带 Node.js、Python 等运行环境。运行脚本时，Runly 优先读取首行的 <code>#!</code> 声明，再查看对应扩展名的设置。参数模板中的 <code>{script}</code> 代表脚本路径，<code>{args}</code> 代表传入的参数，请勿翻译。</aside>
+<h2>为什么双击后还是打开了其他应用？</h2>
+<p>注册文件类型不一定会更改 Windows 的默认应用。若状态提示需要确认，请右键点击相应文件，选择“打开方式” → “选择其他应用” → “Runly” → “始终”。也可以点击“设为默认应用”，在 Windows 设置里搜索扩展名并选择 Runly。返回主窗口后，点击“刷新”查看结果。</p>
+<h2>运行前确认</h2>
+<p>Runly 会先检查文件的互联网来源标记，再检查是否信任该文件或文件夹，最后按“运行前确认”的设置决定是否询问。即使选择“从不询问”，带有互联网来源标记的文件仍会触发警告。</p>
+<p>脚本可以使用当前用户的权限访问文件。Runly 不会隔离脚本。请先核对完整路径、文件内容和将执行的命令，再决定是否运行。信任文件夹会影响其中的所有文件。如果文件被其他程序占用，结束进程前请先保存工作。</p>
+<h2>常用设置</h2>
+<ul>
+  <li><strong>语言与文字大小：</strong>点击标题栏的语言切换区，依次切换简体中文、英语和土耳其语。方括号标出当前语言。点击 <strong>Aa</strong> 切换字号，重启后生效。</li>
+  <li><strong>运行设置：</strong>默认仅在出错时保留控制台窗口，方便查看退出代码。可在“编辑器命令”旁选择或测试编辑器。</li>
+  <li><strong>右键菜单：</strong>勾选要隐藏的菜单项，取消勾选即可恢复。部分更改需要重启文件资源管理器，已打开的文件夹窗口会关闭。</li>
+  <li><strong>备份与卸载：</strong>更改文件关联前，Runly 会备份相关注册表项。可点击“从备份还原”，或在卸载时选择“同时还原备份”。若 Windows 仍保留旧的打开方式，请重新选择默认应用。</li>
+</ul>
+<p>当前为本地编译的简体中文版本。内置更新仍指向原项目，安装上游版本可能会替换本地汉化文件。请保留本次下载的压缩包。</p>
+</main>
+<footer><a href="https://github.com/Teknesyum/Runly#readme">项目主页及英文说明</a> · <a href="LICENSE">AGPL-3.0-or-later</a></footer>
+</html>

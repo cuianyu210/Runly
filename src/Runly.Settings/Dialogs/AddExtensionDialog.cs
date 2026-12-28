@@ -13,7 +13,7 @@ internal sealed class AddExtensionDialog : NeonForm
     /// <summary>Creates the dialog; call <see cref="Form.ShowDialog()"/> and read <see cref="Extension"/> etc. on <see cref="DialogResult.OK"/>.</summary>
     public AddExtensionDialog()
     {
-        Text = "Uzantı ekle";
+        Text = Strings.Get("addExtension");
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -51,13 +51,13 @@ internal sealed class AddExtensionDialog : NeonForm
         _interpreterBox = new NeonTextBox { Dock = DockStyle.Fill };
         _argsBox = new NeonTextBox { Dock = DockStyle.Fill, Text = DefaultConfig.ScriptThenArgs };
 
-        layout.Controls.Add(new Label { Text = "Uzantı:", ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
+        layout.Controls.Add(new Label { Text = Strings.Get("addExtension.extensionLabel"), ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
         layout.Controls.Add(_extensionBox, 1, 0);
-        layout.Controls.Add(new Label { Text = "Yorumlayıcı:", ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 1);
+        layout.Controls.Add(new Label { Text = Strings.Get("addExtension.interpreterLabel"), ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 1);
         layout.Controls.Add(_interpreterBox, 1, 1);
-        layout.Controls.Add(new Label { Text = "Argümanlar:", ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 2);
+        layout.Controls.Add(new Label { Text = Strings.Get("addExtension.argumentsLabel"), ForeColor = Palette.TextDim, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 2);
         layout.Controls.Add(_argsBox, 1, 2);
-        layout.Controls.Add(new Label { Text = "Örnek: uzantı .rb, yorumlayıcı ruby", ForeColor = Palette.TextDim, Font = Palette.Help, Dock = DockStyle.Fill, TextAlign = ContentAlignment.TopLeft, AutoEllipsis = true }, 1, 3);
+        layout.Controls.Add(new Label { Text = Strings.Get("addExtension.example"), ForeColor = Palette.TextDim, Font = Palette.Help, Dock = DockStyle.Fill, TextAlign = ContentAlignment.TopLeft, AutoEllipsis = true }, 1, 3);
 
         var buttonPanel = new FlowLayoutPanel
         {
@@ -67,8 +67,8 @@ internal sealed class AddExtensionDialog : NeonForm
             BackColor = Color.Transparent,
         };
 
-        var cancelButton = new NeonButton { Text = "Vazgeç", Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
-        var okButton = new NeonButton { Text = "Ekle", Primary = true, BackColor = Palette.AppBg, AutoSize = true };
+        var cancelButton = new NeonButton { Text = Strings.Get("cancel"), Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
+        var okButton = new NeonButton { Text = Strings.Get("add"), Primary = true, BackColor = Palette.AppBg, AutoSize = true };
         okButton.Click += OnAddClicked;
 
         buttonPanel.Controls.Add(cancelButton);
@@ -96,7 +96,7 @@ internal sealed class AddExtensionDialog : NeonForm
 
         if (extension.Length <= 1)
         {
-            NeonMessageBox.Show(this, "Geçerli bir uzantı girin (örnek: .rb).", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Get("addExtension.invalid"), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }

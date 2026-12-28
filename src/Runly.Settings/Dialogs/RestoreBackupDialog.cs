@@ -10,7 +10,7 @@ internal sealed class RestoreBackupDialog : NeonForm
     /// <summary>Creates the dialog over an already-sorted (newest first) backup list.</summary>
     public RestoreBackupDialog(IReadOnlyList<BackupInfo> backups)
     {
-        Text = "Yedekten geri yükle";
+        Text = Strings.Get("restore");
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -31,9 +31,9 @@ internal sealed class RestoreBackupDialog : NeonForm
             MultiSelect = false,
             HideSelection = false,
         };
-        _list.Columns.Add("Tarih", Metrics.Px(160));
-        _list.Columns.Add("Dosya", Metrics.Px(240));
-        _list.Columns.Add("Boyut", Metrics.Px(90));
+        _list.Columns.Add(Strings.Get("restore.date"), Metrics.Px(160));
+        _list.Columns.Add(Strings.Get("restore.file"), Metrics.Px(240));
+        _list.Columns.Add(Strings.Get("restore.size"), Metrics.Px(90));
 
         foreach (var backup in backups)
         {
@@ -59,8 +59,8 @@ internal sealed class RestoreBackupDialog : NeonForm
             BackColor = Palette.AppBg,
         };
 
-        var cancelButton = new NeonButton { Text = "Vazgeç", Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
-        var restoreButton = new NeonButton { Text = "Geri yükle", Primary = true, BackColor = Palette.AppBg, AutoSize = true };
+        var cancelButton = new NeonButton { Text = Strings.Get("cancel"), Primary = false, BackColor = Palette.AppBg, DialogResult = DialogResult.Cancel, AutoSize = true };
+        var restoreButton = new NeonButton { Text = Strings.Get("restore.action"), Primary = true, BackColor = Palette.AppBg, AutoSize = true };
         restoreButton.Click += OnRestoreClicked;
 
         buttonPanel.Controls.Add(cancelButton);
@@ -79,7 +79,7 @@ internal sealed class RestoreBackupDialog : NeonForm
     {
         if (_list.SelectedItems.Count == 0)
         {
-            NeonMessageBox.Show(this, "Lütfen bir yedek seçin.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Get("restore.selectBackup"), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }

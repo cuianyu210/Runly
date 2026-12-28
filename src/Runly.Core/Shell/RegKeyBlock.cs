@@ -44,7 +44,7 @@ public sealed class RegFileFormatException : Exception
 {
     /// <summary>Creates the exception for a specific line of the file.</summary>
     public RegFileFormatException(string message, int lineNumber)
-        : base($"{message} (satır {lineNumber})")
+        : base(UiLanguage.Pick($"{message} (satır {lineNumber})", $"{message}（第 {lineNumber} 行）"))
     {
         LineNumber = lineNumber;
     }
@@ -57,7 +57,7 @@ public sealed class RegFileFormatException : Exception
 
     /// <summary>Creates the exception with a default message.</summary>
     public RegFileFormatException()
-        : base("Geçersiz .reg dosyası.")
+        : base(UiLanguage.Pick("Geçersiz .reg dosyası.", "无效的 .reg 文件。"))
     {
     }
 

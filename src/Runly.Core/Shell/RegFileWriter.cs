@@ -97,7 +97,7 @@ public static class RegFileWriter
         }
 
         var value = op.Value ?? throw new InvalidOperationException(
-            $"'{op.Name}' değeri için veri yok ama silme işlemi de değil.");
+            UiLanguage.Pick($"'{op.Name}' değeri için veri yok ama silme işlemi de değil.", $"“{op.Name}”缺少值数据，且未指定删除操作。"));
 
         switch (value.Kind)
         {

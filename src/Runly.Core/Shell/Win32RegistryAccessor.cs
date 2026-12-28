@@ -227,7 +227,7 @@ public sealed class Win32RegistryAccessor : IRegistryAccessor
         var path = RegFileWriter.NormalizeSubKey(subKey);
         if (path.Length == 0)
         {
-            throw new ArgumentException("Kök anahtarın tamamı silinemez.", nameof(subKey));
+            throw new ArgumentException(UiLanguage.Pick("Kök anahtarın tamamı silinemez.", "不能删除整个根项。"), nameof(subKey));
         }
 
         var status = RegDeleteTreeW(HkeyCurrentUser, path);
@@ -249,7 +249,7 @@ public sealed class Win32RegistryAccessor : IRegistryAccessor
         if (root != RegistryRoot.CurrentUser)
         {
             throw new InvalidOperationException(
-                "Runly yalnızca HKEY_CURRENT_USER altına yazar (SPEC 9).");
+                UiLanguage.Pick("Runly yalnızca HKEY_CURRENT_USER altına yazar (SPEC 9).", "Runly 只能写入 HKEY_CURRENT_USER 下的注册表项（SPEC 9）。"));
         }
     }
 
@@ -285,7 +285,7 @@ public sealed class Win32RegistryAccessor : IRegistryAccessor
         var path = RegFileWriter.NormalizeSubKey(subKey);
         if (path.Length == 0)
         {
-            throw new ArgumentException("Anahtar yolu boş olamaz.", nameof(subKey));
+            throw new ArgumentException(UiLanguage.Pick("Anahtar yolu boş olamaz.", "注册表项路径不能为空。"), nameof(subKey));
         }
 
         var status = RegCreateKeyExW(HkeyCurrentUser, path, 0, null, 0, KeyRead | KeyWrite,

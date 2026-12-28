@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Runly.Core;
 using Runly.Core.Abstractions;
 
 namespace Runly.Launcher.Ui;
@@ -27,7 +28,7 @@ internal static unsafe class MissingHandlerDialog
     private static bool s_closing;
     private static string s_caption = Runly.Core.Shell.RunlyRegistryLayout.ApplicationName;
 
-    /// <summary>Shows the question; <see langword="true"/> means the user chose "Ayarları aç".</summary>
+    /// <summary>Shows the question; <see langword="true"/> means the user chose to open settings.</summary>
     internal static bool? Show(string title, string message, string fileName, ILogger logger)
     {
         ArgumentNullException.ThrowIfNull(logger);
@@ -152,20 +153,20 @@ internal static unsafe class MissingHandlerDialog
             window, 0, instance, 0);
 
         var fileLabel = NativeMethods.CreateWindowExW(
-            0, "STATIC", $"Dosya: {fileName}",
+            0, "STATIC", UiLanguage.Pick($"Dosya: {fileName}", $"文件：{fileName}"),
             NativeMethods.WsChild | NativeMethods.WsVisible,
             Scale(12), Scale(72), Scale(400), Scale(20),
             window, 0, instance, 0);
 
         s_settingsHandle = NativeMethods.CreateWindowExW(
-            0, "BUTTON", "Ayarları aç",
+            0, "BUTTON", UiLanguage.Pick("Ayarları aç", "打开设置"),
             NativeMethods.WsChild | NativeMethods.WsVisible | NativeMethods.WsTabStop |
             NativeMethods.BsDefPushButton | NativeMethods.BsOwnerDraw,
             Scale(220), Scale(108), Scale(96), Scale(28),
             window, NativeMethods.IdOk, instance, 0);
 
         s_cancelHandle = NativeMethods.CreateWindowExW(
-            0, "BUTTON", "Vazgeç",
+            0, "BUTTON", UiLanguage.Pick("Vazgeç", "取消"),
             NativeMethods.WsChild | NativeMethods.WsVisible | NativeMethods.WsTabStop | NativeMethods.BsOwnerDraw,
             Scale(328), Scale(108), Scale(84), Scale(28),
             window, NativeMethods.IdCancel, instance, 0);
@@ -220,7 +221,7 @@ internal static unsafe class MissingHandlerDialog
                 {
                     var focused = (item.ItemState & NativeMethods.OdsFocus) != 0;
                     var primary = item.HwndItem == s_settingsHandle;
-                    NeonWindowChrome.DrawNeonButton(item.Hdc, item.RcItem, primary ? "Ayarları aç" : "Vazgeç", primary, focused);
+                    NeonWindowChrome.DrawNeonButton(item.Hdc, item.RcItem, primary ? UiLanguage.Pick("Ayarları aç", "打开设置") : UiLanguage.Pick("Vazgeç", "取消"), primary, focused);
                     return 1;
                 }
 

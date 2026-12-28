@@ -1,3 +1,4 @@
+using Runly.Core;
 using Runly.Core.Models;
 
 namespace Runly.Launcher.Cli;
@@ -5,8 +6,8 @@ namespace Runly.Launcher.Cli;
 /// <summary>Parses the <c>Runly.exe</c> command line described in SPEC 7.</summary>
 internal static class CommandLineParser
 {
-    /// <summary>The short Turkish usage text shown on a malformed command line (SPEC 7).</summary>
-    internal const string UsageText = """
+    /// <summary>The localized usage text shown on a malformed command line (SPEC 7).</summary>
+    internal static string UsageText => UiLanguage.Pick("""
         Runly — script dosyalarını çift tıkla çalıştırır.
 
         Kullanım:
@@ -22,7 +23,23 @@ internal static class CommandLineParser
         Çıkış kodları:
           0 başarılı · 1 script hata verdi · 2 kullanım hatası
           3 yorumlayıcı bulunamadı · 4 güvenlik kapısında iptal edildi
-        """;
+        """, """
+        Runly — 双击即可运行脚本文件。
+
+        用法：
+          Runly.exe [--verb <run|runas|edit|prompt-args>] [--no-wait] <脚本路径> [脚本参数...]
+
+        选项：
+          --verb run           正常运行脚本（默认）。
+          --verb runas         以管理员身份运行。
+          --verb edit          在编辑器中打开，不运行脚本。
+          --verb prompt-args   先输入参数，再运行脚本。
+          --no-wait            本次运行结束后不保留窗口。
+
+        退出代码：
+          0 成功 · 1 脚本出错 · 2 用法错误
+          3 找不到解释器 · 4 在安全确认时取消
+        """);
 
     /// <summary>
     /// Parses the raw arguments. Options are only recognised before the script path; everything after it
@@ -55,13 +72,13 @@ internal static class CommandLineParser
                 case "--verb":
                     if (i + 1 >= args.Length)
                     {
-                        error = "--verb seçeneği bir değer bekliyor.";
+                        error = UiLanguage.Pick("--verb seçeneği bir değer bekliyor.", "--verb 选项需要指定一个值。");
                         return false;
                     }
 
                     if (!TryParseVerb(args[++i], out verb))
                     {
-                        error = $"Bilinmeyen fiil: {args[i]}";
+                        error = UiLanguage.Pick($"Bilinmeyen fiil: {args[i]}", $"未知操作：{args[i]}");
                         return false;
                     }
 
@@ -78,7 +95,7 @@ internal static class CommandLineParser
                 default:
                     if (current.StartsWith("--", StringComparison.Ordinal))
                     {
-                        error = $"Bilinmeyen seçenek: {current}";
+                        error = UiLanguage.Pick($"Bilinmeyen seçenek: {current}", $"未知选项：{current}");
                         return false;
                     }
 

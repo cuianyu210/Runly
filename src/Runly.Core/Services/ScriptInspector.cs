@@ -34,7 +34,7 @@ public sealed class ScriptInspector : IScriptInspector
         var fileInfo = new FileInfo(path);
         if (!fileInfo.Exists)
         {
-            throw new FileNotFoundException("Script bulunamadı.", path);
+            throw new FileNotFoundException(UiLanguage.Pick("Script bulunamadı.", "找不到脚本文件。"), path);
         }
 
         var (firstLines, shebangRaw, shebangInterpreter) = ReadHeader(fileInfo);

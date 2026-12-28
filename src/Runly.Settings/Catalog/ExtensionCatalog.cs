@@ -13,9 +13,9 @@ internal static class ExtensionCatalog
     private static IReadOnlyList<CatalogEntry> LoadCore()
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(ResourceName)
-            ?? throw new InvalidOperationException($"Embedded catalog resource '{ResourceName}' was not found.");
+            ?? throw new InvalidOperationException(Core.UiLanguage.Pick($"Embedded catalog resource '{ResourceName}' was not found.", $"未找到内嵌的文件类型目录“{ResourceName}”。"));
         var options = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         return JsonSerializer.Deserialize<CatalogEntry[]>(stream, options)
-            ?? throw new InvalidDataException("The embedded extension catalog is empty.");
+            ?? throw new InvalidDataException(Core.UiLanguage.Pick("The embedded extension catalog is empty.", "内嵌的文件类型目录为空。"));
     }
 }

@@ -26,6 +26,7 @@ internal static class CatalogGridProjection
             if (query.Length > 0 && !row.ExtensionLower.Contains(queryLower, StringComparison.Ordinal) &&
                 !entry.DisplayName.Tr.Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
                 !row.DisplayNameEnLower.Contains(queryLower, StringComparison.Ordinal) &&
+                !row.DisplayNameZhLower.Contains(queryLower, StringComparison.Ordinal) &&
                 !Array.Exists(row.SuggestedAppsLower, app => app.Contains(queryLower, StringComparison.Ordinal))) continue;
             yielded.Add(row.NormalizedExtension);
             result.Add(row.NormalizedExtension);
@@ -51,6 +52,7 @@ internal static class CatalogGridProjection
                 RunlyConfig.NormalizeExtension(entry.Extension),
                 entry.Extension.ToLowerInvariant(),
                 entry.DisplayName.En.ToLowerInvariant(),
+                entry.DisplayName.In("zh").ToLowerInvariant(),
                 Array.ConvertAll(entry.SuggestedApps, app => app.ToLowerInvariant()));
         }
         return rows;

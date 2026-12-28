@@ -28,6 +28,7 @@ internal sealed class NeonMessageDialog : NeonForm
         MessageBoxIcon icon, MessageBoxDefaultButton defaultButton)
     {
         _icon = icon;
+        message = Strings.Translate(message);
         Text = Strings.Translate(caption);
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
@@ -53,7 +54,7 @@ internal sealed class NeonMessageDialog : NeonForm
         var messageLabel = new Label
         {
             Dock = DockStyle.Fill,
-            Text = Strings.Translate(message),
+            Text = message,
             ForeColor = Palette.TextBody,
             Font = Palette.Body,
             TextAlign = ContentAlignment.TopLeft,

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
+using Runly.Core;
 using Runly.Core.Abstractions;
 using Runly.Core.Models;
 using Runly.Core.Services;
@@ -50,9 +51,9 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
 
         var mainInstruction = verdict switch
         {
-            SecurityVerdict.MotwBlocked => $"\"{script.FileName}\" internetten indirilmiş",
-            SecurityVerdict.Changed => $"\"{script.FileName}\" son onaydan sonra değişti",
-            _ => $"\"{script.FileName}\" çalıştırılsın mı?",
+            SecurityVerdict.MotwBlocked => UiLanguage.Pick($"\"{script.FileName}\" internetten indirilmiş", $"“{script.FileName}”是从互联网下载的"),
+            SecurityVerdict.Changed => UiLanguage.Pick($"\"{script.FileName}\" son onaydan sonra değişti", $"“{script.FileName}”在上次确认后已被修改"),
+            _ => UiLanguage.Pick($"\"{script.FileName}\" çalıştırılsın mı?", $"要运行“{script.FileName}”吗？"),
         };
 
         var icon = verdict switch
@@ -62,7 +63,7 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
             _ => NativeMethods.TdShieldIcon,
         };
 
-        var runButtonText = isMotw ? "Yine de çalıştır" : "Çalıştır";
+        var runButtonText = isMotw ? UiLanguage.Pick("Yine de çalıştır", "仍要运行") : UiLanguage.Pick("Çalıştır", "运行");
 
         var allocations = new List<nint>();
         try
@@ -73,7 +74,7 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
                 Parent = NativeMethods.GetConsoleWindow(),
                 Flags = NativeMethods.TdfAllowDialogCancellation | (isMotw ? NativeMethods.TdfCallbackTimer : 0),
                 CommonButtons = NativeMethods.TdcbfCancelButton,
-                WindowTitle = Alloc(allocations, Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + " — Script çalıştırılacak"),
+                WindowTitle = Alloc(allocations, Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + UiLanguage.Pick(" — Script çalıştırılacak", " — 运行脚本")),
                 MainIcon = icon,
                 MainInstruction = Alloc(allocations, mainInstruction),
                 Content = Alloc(allocations, BuildContent(script, commandLine, verdict)),
@@ -82,30 +83,30 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
                 Width = DialogWidthDialogUnits,
             };
 
-            SetCustomButtons(ref config, allocations, [(RunButtonId, runButtonText)]);
+            SetLocalizedButtons(ref config, allocations, [(RunButtonId, runButtonText)]);
 
             if (offersTrust)
             {
                 SetRadioButtons(ref config, allocations,
                 [
-                    (RadioOnlyOnceId, "Sadece bu sefer"),
-                    (RadioTrustFileId, "Bu dosyaya her zaman güven"),
-                    (RadioTrustFolderId, "Bu klasördeki her şeye güven"),
+                    (RadioOnlyOnceId, UiLanguage.Pick("Sadece bu sefer", "仅运行这一次")),
+                    (RadioTrustFileId, UiLanguage.Pick("Bu dosyaya her zaman güven", "始终信任此文件")),
+                    (RadioTrustFolderId, UiLanguage.Pick("Bu klasördeki her şeye güven", "信任此文件夹中的所有文件")),
                 ]);
                 config.DefaultRadioButton = RadioOnlyOnceId;
             }
 
             if (isMotw)
             {
-                config.VerificationText = Alloc(allocations, "İnternet işaretini kaldır");
+                config.VerificationText = Alloc(allocations, UiLanguage.Pick("İnternet işaretini kaldır", "移除互联网来源标记"));
             }
 
             var code = BuildCodePreview(script);
             if (code.Length != 0)
             {
                 config.ExpandedInformation = Alloc(allocations, code);
-                config.ExpandedControlText = Alloc(allocations, "Kodu gizle");
-                config.CollapsedControlText = Alloc(allocations, "Önce kodu göster");
+                config.ExpandedControlText = Alloc(allocations, UiLanguage.Pick("Kodu gizle", "隐藏代码"));
+                config.CollapsedControlText = Alloc(allocations, UiLanguage.Pick("Önce kodu göster", "先查看代码"));
             }
 
             s_delayPending = isMotw;
@@ -182,7 +183,7 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
         ArgumentNullException.ThrowIfNull(holders);
 
         var body = new StringBuilder();
-        body.Append('"').Append(fileName).Append("\" şu an başka bir program tarafından kullanılıyor:\n\n");
+        body.Append(UiLanguage.Pick($"\"{fileName}\" şu an başka bir program tarafından kullanılıyor:\n\n", $"“{fileName}”正在被以下程序占用：\n\n"));
 
         foreach (var holder in holders)
         {
@@ -195,15 +196,15 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
             body.Append('\n');
         }
 
-        body.Append("\nBu programları kapatırsanız kaydedilmemiş çalışmaları kaybolabilir.");
+        body.Append(UiLanguage.Pick("\nBu programları kapatırsanız kaydedilmemiş çalışmaları kaybolabilir.", "\n结束这些程序可能会丢失尚未保存的内容。"));
 
         const int endButtonId = 3001;
         var pressed = ShowSimple(
-            "Dosya kullanımda",
+            UiLanguage.Pick("Dosya kullanımda", "文件正在使用中"),
             body.ToString(),
             NativeMethods.TdWarningIcon,
             NativeMethods.TdcbfCancelButton,
-            [(endButtonId, "Sonlandır ve yeniden dene")],
+            [(endButtonId, UiLanguage.Pick("Sonlandır ve yeniden dene", "结束进程并重试"))],
             out var button);
 
         return pressed && button == endButtonId;
@@ -234,10 +235,7 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
                 Width = DialogWidthDialogUnits,
             };
 
-            if (customButtons is { Length: > 0 })
-            {
-                SetCustomButtons(ref config, allocations, customButtons);
-            }
+            SetLocalizedButtons(ref config, allocations, customButtons);
 
             var hresult = NativeMethods.TaskDialogIndirect(in config, out pressedButton, out _, out _);
             if (hresult == 0)
@@ -281,23 +279,23 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
 
         if (verdict == SecurityVerdict.MotwBlocked)
         {
-            builder.Append("Bu dosya başka bir bilgisayardan geldi ve güvenli olmayabilir")
-                   .Append(script.ZoneId is { } zone ? $" (bölge {zone})." : ".")
+            builder.Append(UiLanguage.Pick("Bu dosya başka bir bilgisayardan geldi ve güvenli olmayabilir", "此文件来自其他计算机，可能不安全"))
+                   .Append(script.ZoneId is { } zone ? UiLanguage.Pick($" (bölge {zone}).", $"（区域 {zone}）。") : UiLanguage.Pick(".", "。"))
                    .Append('\n')
                    .Append('\n');
         }
         else if (verdict == SecurityVerdict.Changed)
         {
-            builder.Append("İçeriği en son onayladığınız hâlinden farklı.\n\n");
+            builder.Append(UiLanguage.Pick("İçeriği en son onayladığınız hâlinden farklı.\n\n", "文件内容与您上次确认时不同。\n\n"));
         }
 
-        builder.Append("Tam yol:\n").Append(script.Path).Append('\n').Append('\n');
-        builder.Append("Uzantı: ").Append(script.Extension.Length == 0 ? "(yok)" : script.Extension).Append('\n');
-        builder.Append("Boyut: ").Append(script.SizeBytes.ToString("N0", CultureInfo.InvariantCulture)).Append(" bayt\n");
-        builder.Append("Değiştirilme: ")
+        builder.Append(UiLanguage.Pick("Tam yol:\n", "完整路径：\n")).Append(script.Path).Append('\n').Append('\n');
+        builder.Append(UiLanguage.Pick("Uzantı: ", "扩展名：")).Append(script.Extension.Length == 0 ? UiLanguage.Pick("(yok)", "（无）") : script.Extension).Append('\n');
+        builder.Append(UiLanguage.Pick("Boyut: ", "大小：")).Append(script.SizeBytes.ToString("N0", CultureInfo.InvariantCulture)).Append(UiLanguage.Pick(" bayt\n", " 字节\n"));
+        builder.Append(UiLanguage.Pick("Değiştirilme: ", "修改时间："))
                .Append(script.ModifiedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture))
                .Append('\n').Append('\n');
-        builder.Append("Çalışacak komut:\n").Append(commandLine);
+        builder.Append(UiLanguage.Pick("Çalışacak komut:\n", "将执行的命令：\n")).Append(commandLine);
 
         return builder.ToString();
     }
@@ -317,6 +315,32 @@ internal sealed unsafe class TaskDialogInterop : IDialogService
         }
 
         return builder.ToString().TrimEnd('\n');
+    }
+
+    // Common-button captions follow the OS language. Keep their Win32 IDs but supply Chinese
+    // captions explicitly, so the selected Runly language also works on a non-Chinese Windows install.
+    private static void SetLocalizedButtons(
+        ref NativeMethods.TaskDialogConfig config,
+        List<nint> allocations,
+        (int Id, string Text)[]? customButtons)
+    {
+        if (!UiLanguage.IsChinese)
+        {
+            if (customButtons is { Length: > 0 }) SetCustomButtons(ref config, allocations, customButtons);
+            return;
+        }
+
+        var buttons = new List<(int Id, string Text)>(customButtons ?? []);
+        if ((config.CommonButtons & NativeMethods.TdcbfOkButton) != 0)
+        {
+            buttons.Add((NativeMethods.IdOk, "确定"));
+        }
+        if ((config.CommonButtons & NativeMethods.TdcbfCancelButton) != 0)
+        {
+            buttons.Add((NativeMethods.IdCancel, "取消"));
+        }
+        config.CommonButtons &= ~(NativeMethods.TdcbfOkButton | NativeMethods.TdcbfCancelButton);
+        if (buttons.Count > 0) SetCustomButtons(ref config, allocations, [.. buttons]);
     }
 
     private static void SetCustomButtons(ref NativeMethods.TaskDialogConfig config, List<nint> allocations, (int Id, string Text)[] buttons)

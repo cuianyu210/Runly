@@ -5,7 +5,16 @@ namespace Runly.Settings.Catalog;
 
 internal sealed record LocalizedName(
     [property: JsonPropertyName("tr")] string Tr,
-    [property: JsonPropertyName("en")] string En);
+    [property: JsonPropertyName("en")] string En,
+    [property: JsonPropertyName("zh")] string? Zh = null)
+{
+    public string In(string language) => language.ToLowerInvariant() switch
+    {
+        "en" => En,
+        "zh" or "zh-cn" or "zh-hans" => string.IsNullOrWhiteSpace(Zh) ? En : Zh,
+        _ => Tr,
+    };
+}
 
 internal sealed record CatalogEntry
 {

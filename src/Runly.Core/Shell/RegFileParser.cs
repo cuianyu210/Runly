@@ -38,7 +38,7 @@ public static class RegFileParser
                 if (!line.StartsWith("Windows Registry Editor Version 5", StringComparison.OrdinalIgnoreCase))
                 {
                     throw new RegFileFormatException(
-                        "Dosya geçerli bir .reg başlığıyla başlamıyor.", lineNumber);
+                        UiLanguage.Pick("Dosya geçerli bir .reg başlığıyla başlamıyor.", "文件开头不是有效的 .reg 文件头。"), lineNumber);
                 }
 
                 headerSeen = true;
@@ -51,7 +51,7 @@ public static class RegFileParser
 
                 if (line[^1] != ']')
                 {
-                    throw new RegFileFormatException("Anahtar satırı ']' ile kapanmıyor.", lineNumber);
+                    throw new RegFileFormatException(UiLanguage.Pick("Anahtar satırı ']' ile kapanmıyor.", "注册表项所在行缺少结尾的 ']'。"), lineNumber);
                 }
 
                 var inner = line[1..^1].Trim();
@@ -69,13 +69,13 @@ public static class RegFileParser
             if (currentKey is null)
             {
                 throw new RegFileFormatException(
-                    "Değer satırı bir anahtar bloğunun dışında.", lineNumber);
+                    UiLanguage.Pick("Değer satırı bir anahtar bloğunun dışında.", "值必须写在注册表项内。"), lineNumber);
             }
 
             if (currentDelete)
             {
                 throw new RegFileFormatException(
-                    "Silme bloğunun ([-HKEY…]) içinde değer satırı olamaz.", lineNumber);
+                    UiLanguage.Pick("Silme bloğunun ([-HKEY…]) içinde değer satırı olamaz.", "删除注册表项的区块（[-HKEY…]）内不能包含值。"), lineNumber);
             }
 
             currentValues!.Add(ParseValueLine(line, lineNumber));
@@ -83,7 +83,7 @@ public static class RegFileParser
 
         if (!headerSeen)
         {
-            throw new RegFileFormatException("Dosya boş ya da .reg başlığı yok.");
+            throw new RegFileFormatException(UiLanguage.Pick("Dosya boş ya da .reg başlığı yok.", "文件为空或缺少 .reg 文件头。"));
         }
 
         Flush(blocks, ref currentKey, ref currentDelete, ref currentValues);
@@ -120,7 +120,7 @@ public static class RegFileParser
     {
         if (path.Length == 0)
         {
-            throw new RegFileFormatException("Anahtar yolu boş.", lineNumber);
+            throw new RegFileFormatException(UiLanguage.Pick("Anahtar yolu boş.", "注册表项路径为空。"), lineNumber);
         }
 
         var separator = path.IndexOf('\\', StringComparison.Ordinal);
@@ -131,7 +131,7 @@ public static class RegFileParser
             !root.Equals("HKCU", StringComparison.OrdinalIgnoreCase))
         {
             throw new RegFileFormatException(
-                $"Yalnızca HKEY_CURRENT_USER kabul edilir, '{root}' reddedildi.", lineNumber);
+                UiLanguage.Pick($"Yalnızca HKEY_CURRENT_USER kabul edilir, '{root}' reddedildi.", $"只接受 HKEY_CURRENT_USER，已拒绝“{root}”。"), lineNumber);
         }
 
         return rest.Trim().Trim('\\');
@@ -148,7 +148,7 @@ public static class RegFileParser
             equalsIndex = line.IndexOf('=', StringComparison.Ordinal);
             if (equalsIndex != 1)
             {
-                throw new RegFileFormatException("'@' işaretinden sonra '=' bekleniyordu.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick("'@' işaretinden sonra '=' bekleniyordu.", "'@' 后缺少 '='。"), lineNumber);
             }
         }
         else if (line[0] == '"')
@@ -157,18 +157,18 @@ public static class RegFileParser
             equalsIndex = line.IndexOf('=', afterName);
             if (equalsIndex < 0 || line[afterName..equalsIndex].Trim().Length != 0)
             {
-                throw new RegFileFormatException("Değer adından sonra '=' bekleniyordu.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick("Değer adından sonra '=' bekleniyordu.", "值名称后缺少 '='。"), lineNumber);
             }
         }
         else
         {
-            throw new RegFileFormatException("Değer satırı '@' ya da tırnakla başlamalı.", lineNumber);
+            throw new RegFileFormatException(UiLanguage.Pick("Değer satırı '@' ya da tırnakla başlamalı.", "值所在行必须以 '@' 或引号开头。"), lineNumber);
         }
 
         var rhs = line[(equalsIndex + 1)..].Trim();
         if (rhs.Length == 0)
         {
-            throw new RegFileFormatException("Değer verisi eksik.", lineNumber);
+            throw new RegFileFormatException(UiLanguage.Pick("Değer verisi eksik.", "缺少值数据。"), lineNumber);
         }
 
         if (rhs == "-")
@@ -187,7 +187,7 @@ public static class RegFileParser
             var digits = rhs["dword:".Length..].Trim();
             if (!uint.TryParse(digits, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var number))
             {
-                throw new RegFileFormatException($"'{digits}' geçerli bir dword değeri değil.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick($"'{digits}' geçerli bir dword değeri değil.", $"“{digits}”不是有效的 dword 值。"), lineNumber);
             }
 
             return RegValueOperation.Set(RegistryValueEntry.FromDWord(name, number));
@@ -198,7 +198,7 @@ public static class RegFileParser
             return RegValueOperation.Set(ParseHex(name, rhs, lineNumber));
         }
 
-        throw new RegFileFormatException($"Tanınmayan değer biçimi: '{rhs}'.", lineNumber);
+        throw new RegFileFormatException(UiLanguage.Pick($"Tanınmayan değer biçimi: '{rhs}'.", $"无法识别的值格式：“{rhs}”。"), lineNumber);
     }
 
     private static RegistryValueEntry ParseHex(string name, string rhs, int lineNumber)
@@ -206,7 +206,7 @@ public static class RegFileParser
         var colon = rhs.IndexOf(':', StringComparison.Ordinal);
         if (colon < 0)
         {
-            throw new RegFileFormatException("hex değerinde ':' yok.", lineNumber);
+            throw new RegFileFormatException(UiLanguage.Pick("hex değerinde ':' yok.", "hex 值中缺少 ':'。"), lineNumber);
         }
 
         var head = rhs[..colon];
@@ -216,13 +216,13 @@ public static class RegFileParser
         {
             if (head[3] != '(' || head[^1] != ')')
             {
-                throw new RegFileFormatException($"Bozuk hex tip belirteci: '{head}'.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick($"Bozuk hex tip belirteci: '{head}'.", $"hex 类型标记无效：“{head}”。"), lineNumber);
             }
 
             var code = head[4..^1];
             if (!int.TryParse(code, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var kindCode))
             {
-                throw new RegFileFormatException($"'{code}' geçerli bir kayıt defteri tipi değil.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick($"'{code}' geçerli bir kayıt defteri tipi değil.", $"“{code}”不是有效的注册表值类型。"), lineNumber);
             }
 
             kind = (RegistryValueKind)kindCode;
@@ -235,7 +235,7 @@ public static class RegFileParser
         {
             if (!byte.TryParse(token, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var b))
             {
-                throw new RegFileFormatException($"'{token}' geçerli bir onaltılık bayt değil.", lineNumber);
+                throw new RegFileFormatException(UiLanguage.Pick($"'{token}' geçerli bir onaltılık bayt değil.", $"“{token}”不是有效的十六进制字节。"), lineNumber);
             }
 
             bytes.Add(b);
@@ -248,7 +248,7 @@ public static class RegFileParser
     {
         if (line[start] != '"')
         {
-            throw new RegFileFormatException("Tırnak bekleniyordu.", lineNumber);
+            throw new RegFileFormatException(UiLanguage.Pick("Tırnak bekleniyordu.", "缺少引号。"), lineNumber);
         }
 
         var sb = new StringBuilder();
@@ -261,7 +261,7 @@ public static class RegFileParser
             {
                 if (i + 1 >= line.Length)
                 {
-                    throw new RegFileFormatException("Satır kaçış karakteriyle bitiyor.", lineNumber);
+                    throw new RegFileFormatException(UiLanguage.Pick("Satır kaçış karakteriyle bitiyor.", "行尾有未完成的转义字符。"), lineNumber);
                 }
 
                 sb.Append(line[i + 1]);
@@ -279,7 +279,7 @@ public static class RegFileParser
             i++;
         }
 
-        throw new RegFileFormatException("Kapanmayan tırnak.", lineNumber);
+        throw new RegFileFormatException(UiLanguage.Pick("Kapanmayan tırnak.", "缺少右引号。"), lineNumber);
     }
 
     /// <summary>

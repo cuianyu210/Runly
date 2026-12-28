@@ -58,7 +58,7 @@ public static class OpenWithDialog
             if (string.IsNullOrEmpty(extension))
             {
                 throw new ArgumentException(
-                    "Örnek dosyanın bir uzantısı olmalı.", nameof(sampleFilePath));
+                    UiLanguage.Pick("Örnek dosyanın bir uzantısı olmalı.", "示例文件必须有扩展名。"), nameof(sampleFilePath));
             }
 
             temporary = Path.Combine(

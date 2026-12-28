@@ -13,7 +13,7 @@ public sealed record ExtensionMapping
     [JsonPropertyName("category")]
     public string Category { get; init; } = "scripts";
 
-    /// <summary>Turkish Explorer type label supplied by the Settings catalog.</summary>
+    /// <summary>Localized Explorer type label supplied by the Settings catalog.</summary>
     [JsonPropertyName("typeName")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? TypeName { get; init; }

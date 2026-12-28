@@ -56,7 +56,7 @@ public static class RunlyRegistryLayout
         var trimmed = extension.Trim();
         if (trimmed.Length == 0)
         {
-            throw new ArgumentException("Uzantı boş olamaz.", nameof(extension));
+            throw new ArgumentException(UiLanguage.Pick("Uzantı boş olamaz.", "扩展名不能为空。"), nameof(extension));
         }
 
         if (trimmed[0] != '.')
@@ -104,11 +104,11 @@ public static class RunlyRegistryLayout
     /// <summary><c>Software\Runly\Capabilities\FileAssociations</c>.</summary>
     public static string FileAssociationsKey => CapabilitiesKey + @"\FileAssociations";
 
-    /// <summary>Turkish type name shown in Explorer's "Type" column, for example "JavaScript Betiği (Runly)".</summary>
+    /// <summary>Localized type name shown in Explorer's "Type" column, for example "JavaScript Betiği (Runly)".</summary>
     public static string TypeNameFor(string extension, string? typeName = null)
     {
         var ext = NormalizeExtension(extension);
-        var label = string.IsNullOrWhiteSpace(typeName) ? ext[1..].ToUpperInvariant() + " dosyası" : typeName.Trim();
+        var label = string.IsNullOrWhiteSpace(typeName) ? ext[1..].ToUpperInvariant() + UiLanguage.Pick(" dosyası", " 文件") : typeName.Trim();
         return label + " (Runly)";
     }
 

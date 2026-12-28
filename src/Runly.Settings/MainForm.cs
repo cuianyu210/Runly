@@ -60,6 +60,7 @@ internal sealed partial class MainForm : NeonForm
     private static Label FieldLabel(string key, bool top = false) => new()
     {
         Text = Strings.Get(key),
+        Tag = key,
         AutoSize = true,
         Font = Palette.Body,
         ForeColor = Palette.TextLabel,
@@ -153,7 +154,7 @@ internal sealed partial class MainForm : NeonForm
     private readonly DataGridView _grid;
     private readonly ListBox _categoryList;
     private readonly ColumnStyle _categoryRailColumn;
-    private readonly TextBox _searchBox;
+    private readonly NeonSearchBox _searchBox;
     private readonly Label _searchResultLabel;
     private readonly System.Windows.Forms.Timer _searchDebounce;
     private CancellationTokenSource? _searchScan;
@@ -232,7 +233,7 @@ internal sealed partial class MainForm : NeonForm
         _logger = logger;
         _config = config;
         _configStamp = ReadConfigStamp();
-        Strings.Language = string.Equals(config.Language, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "tr";
+        Strings.Language = config.Language;
         _lastGoodSecurityMode = config.SecurityMode;
         _installedApplications = new ApplicationFinder().FindAll();
 
@@ -522,10 +523,10 @@ internal sealed partial class MainForm : NeonForm
         _captionLanguage = new CaptionItem
         {
             Style = CaptionItemStyle.Link,
-            Font = Palette.Mono,
+            Font = Palette.Body,
             Color = Palette.Renk1,
             Accent = Palette.Renk2Text,
-            Click = () => ChangeLanguage(Strings.Language == "tr" ? "en" : "tr"),
+            Click = () => ChangeLanguage(Strings.Language switch { "zh" => "en", "en" => "tr", _ => "zh" }),
         };
 
         _captionScale = new CaptionItem
@@ -557,7 +558,7 @@ internal sealed partial class MainForm : NeonForm
             Font = Palette.Body,
             Color = Palette.Renk1,
             Accent = Palette.Renk2Text,
-            Click = () => OpenUrl(Strings.Language == "tr" ? Palette.ReadmeUrlTr : Palette.ReadmeUrlEn),
+            Click = OpenHelp,
         };
         var captionSignature = new CaptionItem
         {
@@ -816,7 +817,7 @@ internal sealed partial class MainForm : NeonForm
     {
         Kind = entry.DefaultKind,
         Category = entry.Category,
-        TypeName = entry.DisplayName.Tr,
+        TypeName = entry.DisplayName.In(Strings.Language),
         Args = "\"{script}\" {args}",
         Enabled = false,
     };
@@ -1042,7 +1043,7 @@ internal sealed partial class MainForm : NeonForm
                     row.Cells[ColKind].ReadOnly = true;
                     row.Cells[ColInterpreter].ReadOnly = true;
                     row.Cells[ColArgs].ReadOnly = true;
-                    row.Cells[ColStatus].Value = catalogEntry.RiskNote is null ? Strings.Get("catalog.blocked") : (Strings.Language == "en" ? catalogEntry.RiskNote.En : catalogEntry.RiskNote.Tr);
+                    row.Cells[ColStatus].Value = catalogEntry.RiskNote is null ? Strings.Get("catalog.blocked") : catalogEntry.RiskNote.In(Strings.Language);
                 }
 
                 if (selectedExtension is not null && string.Equals(selectedExtension, status.Extension, StringComparison.OrdinalIgnoreCase))
@@ -1281,7 +1282,7 @@ internal sealed partial class MainForm : NeonForm
         }
 
         var catalogTypeName = ExtensionCatalog.Entries.FirstOrDefault(entry =>
-            string.Equals(entry.Extension, status.Extension, StringComparison.OrdinalIgnoreCase))?.DisplayName.Tr;
+            string.Equals(entry.Extension, status.Extension, StringComparison.OrdinalIgnoreCase))?.DisplayName.In(Strings.Language);
 
         _config.Extensions[status.Extension] = mapping with
         {
@@ -1382,7 +1383,7 @@ internal sealed partial class MainForm : NeonForm
                 Kind = HandlerKind.Open,
                 OpenWith = app.Path,
                 TypeName = ExtensionCatalog.Entries.FirstOrDefault(entry =>
-                    string.Equals(entry.Extension, extension, StringComparison.OrdinalIgnoreCase))?.DisplayName.Tr,
+                    string.Equals(entry.Extension, extension, StringComparison.OrdinalIgnoreCase))?.DisplayName.In(Strings.Language),
                 Args = "\"{script}\" {args}",
                 Enabled = true,
             };
@@ -1416,14 +1417,14 @@ internal sealed partial class MainForm : NeonForm
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         var imported = new ConfigStore(picker.FileName, _logger).Load();
         _config = imported;
+        Strings.Language = imported.Language;
         ApplySecurityRadio(imported.SecurityMode);
         ApplyKeepWindowRadio(imported.KeepWindowOpen);
         _editorCommandBox.Text = imported.EditorCommand;
         _logEnabledCheck.Checked = imported.LogEnabled;
         _runAsAdminCheck.Checked = imported.RunAsAdmin;
         MarkDirty();
-        RefreshExtensionGrid();
-        RefreshCategoryRail();
+        ApplyLanguage();
         _progressLabel.Text = Strings.Get("profile.imported");
     }
 
@@ -1540,7 +1541,7 @@ internal sealed partial class MainForm : NeonForm
             Enabled = true,
             Interpreter = runMode ? dialog.SelectedPath : mapping.Interpreter,
             OpenWith = runMode ? mapping.OpenWith : dialog.SelectedPath,
-            TypeName = catalogEntry?.DisplayName.Tr ?? mapping.TypeName,
+            TypeName = catalogEntry?.DisplayName.In(Strings.Language) ?? mapping.TypeName,
             Args = string.IsNullOrWhiteSpace(mapping.Args) ? DefaultConfig.ScriptThenArgs : mapping.Args,
         };
 
@@ -1581,7 +1582,7 @@ internal sealed partial class MainForm : NeonForm
             {
                 Category = string.IsNullOrEmpty(known?.Category) ? "special" : known.Category,
                 Kind = known?.DefaultKind ?? HandlerKind.Run,
-                TypeName = known?.DisplayName.Tr ?? string.Empty,
+                TypeName = known?.DisplayName.In(Strings.Language) ?? string.Empty,
                 Enabled = false,
             };
             added = true;
@@ -1865,16 +1866,12 @@ internal sealed partial class MainForm : NeonForm
         }
         else if (status.Bound == BindingState.Bound)
         {
-            body = Strings.Language == "en"
-                ? $"✅ `{status.Extension}` is now bound to Runly."
-                : $"✅ `{status.Extension}` artık Runly'ye bağlı.";
+            body = Strings.Format("details.bound", status.Extension);
             _detailAskButton.Visible = false;
         }
         else
         {
-            body = Strings.Language == "en"
-                ? $"`{status.Extension}` is not bound to Runly yet. Use the ‘Install / Update’ button to bind it."
-                : $"`{status.Extension}` henüz Runly'ye bağlı değil. Bağlamak için \"Kur / Güncelle\" düğmesini kullanın.";
+            body = Strings.Format("details.notBound", status.Extension);
             _detailAskButton.Visible = false;
         }
 
@@ -1923,11 +1920,8 @@ internal sealed partial class MainForm : NeonForm
 
     internal static CatalogEntry? CatalogEntryFor(string extension) => CatalogSearchIndex.Find(extension);
 
-    private static string? RiskNoteFor(string extension)
-    {
-        var note = CatalogEntryFor(extension)?.RiskNote;
-        return note is null ? null : Strings.Language == "en" ? note.En : note.Tr;
-    }
+    private static string? RiskNoteFor(string extension) =>
+        CatalogEntryFor(extension)?.RiskNote?.In(Strings.Language);
 
     /// <summary>Wraps every <c>name.exe</c> in the note as a code span so the host — the one claim the
     /// reader can check for themselves with <c>assoc</c> and <c>ftype</c> — is set apart from the prose
@@ -1940,40 +1934,10 @@ internal sealed partial class MainForm : NeonForm
     // all of them and not just ".ps1" on this particular machine.
     private static string BuildNeedsChoiceExplanation(string extension, string? ownerName)
     {
-        if (Strings.Language == "en")
-        {
-            var englishSituation = string.IsNullOrWhiteSpace(ownerName)
-                ? "The registrations were written, but Windows has not yet decided which application opens this extension: " +
-                  "other candidate applications exist for the same extension, so double-clicking shows " +
-                  "**‘How do you want to open this file?’**."
-                : $"Windows currently opens this extension with **{ownerName}**.";
-            return englishSituation + $"\n\nTo bind **{extension}** permanently, right-click a `{extension}` file in Explorer → " +
-                   "**Open with** → **Choose another app** → **Runly** → **Always**. " +
-                   "The button below opens the Windows file-type page. Type " +
-                   $"**{extension}** into the box at the top of that page — Windows only fills it in on a " +
-                   "cold start of Settings, so type it yourself — then pick **Runly** in the row that appears.";
-        }
-
         var situation = string.IsNullOrWhiteSpace(ownerName)
-            ? "Kayıtlar yazıldı, ama uzantıyı hangi uygulamanın açacağına Windows henüz karar vermedi: " +
-              "aynı uzantı için başka aday uygulamalar da var, bu yüzden çift tıkladığınızda " +
-              "**\"Bu dosyayı nasıl açmak istersiniz?\"** penceresi çıkar."
-            : $"Windows bu uzantıyı şu anda **{ownerName}** ile açıyor.";
-
-        return
-        $"**`{extension}` dosyalarını Runly'ye bağlamak için Windows'un onayı gerekiyor.**\n\n" +
-        situation + " Windows, bir kullanıcı bir kez " +
-        "\"bu dosyayı şununla aç\" dediğinde bu seçimi korumalı bir anahtarda saklar; hiçbir program bunu " +
-        "kendi başına değiştiremez — Runly de değiştirmez, denemez.\n\n" +
-        "Değiştirmenin tek yolu sizin onaylamanız. Windows 11'de en güvenilir yol:\n\n" +
-        $"1. Bir `{extension}` dosyasına **sağ tıklayın** → **Birlikte aç** → **Başka bir uygulama seç**.\n" +
-        "2. Açılan listeden **Runly**'yi seçin.\n" +
-        "3. **\"Her zaman\"** düğmesine basın.\n\n" +
-        "Aşağıdaki düğme Windows'un dosya türü sayfasını açar. Sayfanın en üstündeki kutuya " +
-        $"**{extension}** yazın — Windows kutuyu yalnız Ayarlar kapalıyken açılırsa kendi dolduruyor, " +
-        "o yüzden elle yazmak gerekiyor — sonra beliren satırdan **Runly**'yi seçin.\n\n" +
-        $"Bu adımı atlarsanız Runly çalışmaya devam eder; yalnızca `{extension}` dosyalarına çift tıklamak " +
-        "Runly'yi açmaz. Dosyaya sağ tıklayıp **\"Birlikte aç → Runly\"** diyerek yine de çalıştırabilirsiniz.";
+            ? Strings.Get("details.undecided")
+            : Strings.Format("details.owner", ownerName);
+        return Strings.Format("details.steps", extension, situation);
     }
 
     private static void RenderMarkdownLite(RichTextBox box, string text)
@@ -2048,7 +2012,7 @@ internal sealed partial class MainForm : NeonForm
 
         if (_config.Extensions.ContainsKey(dialog.Extension))
         {
-            NeonMessageBox.Show(this, $"'{dialog.Extension}' zaten tabloda var.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("extension.exists", dialog.Extension), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -2076,13 +2040,13 @@ internal sealed partial class MainForm : NeonForm
     {
         if (_grid.SelectedRows.Count == 0 || _grid.SelectedRows[0].Tag is not ExtensionStatus status)
         {
-            NeonMessageBox.Show(this, "Silinecek bir uzantı seçin.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Get("extension.selectToRemove"), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
         var confirm = NeonMessageBox.Show(this,
-            $"'{status.Extension}' uzantısını tablodan silmek istediğinize emin misiniz?",
+            Strings.Format("extension.removeConfirm", status.Extension),
             Strings.Get("app.title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (confirm != DialogResult.Yes)
         {
@@ -2127,9 +2091,7 @@ internal sealed partial class MainForm : NeonForm
         if (ReferenceEquals(radio, _radioNeverAsk))
         {
             var result = NeonMessageBox.Show(this,
-                "Bu ayarla, çift tıkladığınız her script hiçbir soru sorulmadan çalışır. İnternetten\n" +
-                "indirilmiş dosyalar yine de uyarı gösterir. Devam edilsin mi?",
-                Strings.Get("app.title") + " — Güvenlik uyarısı",
+                Strings.Get("neverAskWarning"), Strings.Get("securityWarningTitle"),
                 MessageBoxButtons.YesNo, MessageBoxIcon.Error, MessageBoxDefaultButton.Button2);
 
             if (result != DialogResult.Yes)
@@ -2153,13 +2115,11 @@ internal sealed partial class MainForm : NeonForm
     }
 
     private void RefreshTrustedFilesLabel() =>
-        _trustedFilesLabel.Text = Strings.Language == "en"
-            ? $"{_trustStore.Data.TrustedFiles.Count} files"
-            : $"{_trustStore.Data.TrustedFiles.Count} adet";
+        _trustedFilesLabel.Text = Strings.Format("trusted.count", _trustStore.Data.TrustedFiles.Count);
 
     private void OnAddTrustedFolder(ListBox foldersList)
     {
-        using var picker = new FolderBrowserDialog { Description = "Güvenilecek klasörü seçin" };
+        using var picker = new FolderBrowserDialog { Description = Strings.Get("trusted.pickFolder") };
         if (picker.ShowDialog(this) != DialogResult.OK)
         {
             return;
@@ -2190,7 +2150,7 @@ internal sealed partial class MainForm : NeonForm
             return;
         }
 
-        var confirm = NeonMessageBox.Show(this, "Tüm güvenilen dosya kayıtları silinsin mi?", Strings.Get("app.title"),
+        var confirm = NeonMessageBox.Show(this, Strings.Get("trusted.clear"), Strings.Get("app.title"),
             MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
         if (confirm != DialogResult.Yes)
         {
@@ -2262,12 +2222,12 @@ internal sealed partial class MainForm : NeonForm
         try
         {
             Process.Start(new ProcessStartInfo { FileName = command, UseShellExecute = true })?.Dispose();
-            NeonMessageBox.Show(this, $"'{command}' başlatıldı.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("editor.started", command), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex) when (ex is Win32Exception or FileNotFoundException)
         {
-            NeonMessageBox.Show(this, $"'{command}' başlatılamadı: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("editor.failed", command, ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -2277,7 +2237,7 @@ internal sealed partial class MainForm : NeonForm
         var config = _config;
         IReadOnlyList<ContextMenuItem> items;
 
-        SetBusy(true, "Sağ menü taranıyor…");
+        SetBusy(true, Strings.Get("menu.scanning"));
         try
         {
             items = await Task.Run(() => _menuCleaner.Scan(config));
@@ -2285,7 +2245,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex)
         {
             _logger.Error("Sağ menü taranamadı", ex);
-            NeonMessageBox.Show(this, $"Sağ menü taranamadı: {ex.Message}", Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            NeonMessageBox.Show(this, Strings.Format("menu.scanFailed", ex.Message), Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
         finally
@@ -2319,7 +2279,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             _logger.Error("Sağ menü seçimi kaydedilemedi", ex);
-            NeonMessageBox.Show(this, $"Ayarlar kaydedilemedi: {ex.Message}", Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            NeonMessageBox.Show(this, Strings.Format("settings.saveFailed", ex.Message), Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
@@ -2327,7 +2287,7 @@ internal sealed partial class MainForm : NeonForm
         config = _config;
 
         MenuCleanupResult result;
-        SetBusy(true, "Sağ menü uygulanıyor…");
+        SetBusy(true, Strings.Get("menu.applying"));
         try
         {
             result = await Task.Run(() => _menuCleaner.Apply(config));
@@ -2335,7 +2295,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex)
         {
             _logger.Error("Sağ menü uygulanamadı", ex);
-            NeonMessageBox.Show(this, $"Sağ menü uygulanamadı: {ex.Message}", Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            NeonMessageBox.Show(this, Strings.Format("menu.applyFailed", ex.Message), Strings.Get("menu.title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
         finally
@@ -2396,7 +2356,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
         {
             _logger.Error("Explorer yeniden başlatılamadı", ex);
-            NeonMessageBox.Show(this, $"Explorer yeniden başlatılamadı: {ex.Message}", Strings.Get("menu.title"),
+            NeonMessageBox.Show(this, Strings.Format("menu.restartFailed", ex.Message), Strings.Get("menu.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -2450,14 +2410,14 @@ internal sealed partial class MainForm : NeonForm
             return (false, []);
         }
 
-        SetBusy(true, "Kuruluyor…");
+        SetBusy(true, Strings.Get("install.inProgress"));
         try
         {
             var result = await Task.Run(() => _shellRegistrar.Install(_config, exePath, consoleExePath));
 
             if (!result.Success)
             {
-                ResultDialog.Show(this, "Kurulum hatası", false, result.Actions, result.ErrorMessage);
+                ResultDialog.Show(this, Strings.Get("install.error"), false, result.Actions, result.ErrorMessage);
                 return (false, []);
             }
 
@@ -2474,7 +2434,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex)
         {
             _logger.Error("Kurulum sırasında hata", ex);
-            NeonMessageBox.Show(this, $"Kurulum sırasında beklenmeyen bir hata oluştu: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("install.failed", ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             return (false, []);
         }
@@ -2497,7 +2457,7 @@ internal sealed partial class MainForm : NeonForm
 
         List<OrphanedUserChoice>? pendingRepair = null;
 
-        SetBusy(true, "Kaldırılıyor…");
+        SetBusy(true, Strings.Get("uninstall.inProgress"));
         try
         {
             var options = new UninstallOptions { RestoreBackup = confirm.RestoreBackup };
@@ -2506,7 +2466,7 @@ internal sealed partial class MainForm : NeonForm
             var lines = new List<string>(result.Actions);
             if (result.RestoredBackupPath is not null)
             {
-                lines.Add($"Geri yüklenen yedek: {result.RestoredBackupPath}");
+                lines.Add(Strings.Format("uninstall.restored", result.RestoredBackupPath));
             }
 
             var orphans = result.AffectedUserChoices.Where(o => !o.Removed).ToList();
@@ -2515,21 +2475,21 @@ internal sealed partial class MainForm : NeonForm
             if (orphans.Count > 0)
             {
                 // Decision K20: never claim a clean removal while an extension still points at a deleted ProgID.
-                headline = $"Runly kaldırıldı, ama {orphans.Count} uzantı geçersiz bir bağlantıyla kaldı.";
+                headline = Strings.Format("uninstall.orphans", orphans.Count);
 
                 lines.Add(string.Empty);
-                lines.Add("Windows'un \"Birlikte aç\" seçimi (UserChoice) silinemeyen uzantılar:");
+                lines.Add(Strings.Get("uninstall.orphanList"));
                 foreach (var orphan in orphans)
                 {
-                    lines.Add($"  {orphan.Extension} → {orphan.ProgId} (artık yok) — {orphan.FailureReason}");
+                    lines.Add(Strings.Format("uninstall.orphanItem", orphan.Extension, orphan.ProgId, orphan.FailureReason));
                 }
 
                 lines.Add(string.Empty);
-                lines.Add("Bu uzantılara çift tıkladığınızda Windows \"Bu dosyayı nasıl açmak istersiniz?\"");
-                lines.Add("diye soracak. Kalıcı olarak düzeltmek için her biri için bir uygulama seçin.");
+                lines.Add(Strings.Get("uninstall.chooseAgain"));
+                lines.Add(Strings.Get("uninstall.fix"));
             }
 
-            ResultDialog.Show(this, "Kaldırma sonucu", result.Success, lines, result.ErrorMessage, headline);
+            ResultDialog.Show(this, Strings.Get("uninstall.result"), result.Success, lines, result.ErrorMessage, headline);
 
             if (result.ExplorerRestartNeeded)
             {
@@ -2544,7 +2504,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex)
         {
             _logger.Error("Kaldırma sırasında hata", ex);
-            NeonMessageBox.Show(this, $"Kaldırma sırasında beklenmeyen bir hata oluştu: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("uninstall.failed", ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -2570,11 +2530,8 @@ internal sealed partial class MainForm : NeonForm
 
         var answer = NeonMessageBox.Show(
             this,
-            $"Şu uzantılar hâlâ silinmiş bir Runly kaydına bağlı: {list}\n\n" +
-            "Windows bu seçimi korumalı bir anahtarda tutuyor ve silinmesine izin vermiyor; " +
-            "yalnızca siz değiştirebilirsiniz.\n\n" +
-            "Bu uzantılara yeni bir varsayılan seçmek için Windows Varsayılan uygulamalar sayfası açılsın mı?",
-            "Geçersiz kalan dosya ilişkileri",
+            Strings.Format("uninstall.repair", list),
+            Strings.Get("uninstall.invalid"),
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Warning);
 
@@ -2613,7 +2570,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex)
         {
             _logger.Error("\"Varsayılan uygulamalar\" ayarları açılamadı", ex);
-            NeonMessageBox.Show(this, $"Ayarlar açılamadı: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("settings.openFailed", ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
@@ -2623,7 +2580,7 @@ internal sealed partial class MainForm : NeonForm
         var backups = _registryBackup.ListBackups();
         if (backups.Count == 0)
         {
-            NeonMessageBox.Show(this, "Hiç yedek bulunamadı.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Get("restore.none"), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
@@ -2635,26 +2592,25 @@ internal sealed partial class MainForm : NeonForm
         }
 
         var confirm = NeonMessageBox.Show(this,
-            $"'{picker.SelectedBackup.FileName}' yedeği geri yüklensin mi? Bu, kayıt defterindeki Runly ile " +
-            "ilgili anahtarları yedekteki hâline döndürür.",
+            Strings.Format("restore.confirm", picker.SelectedBackup.FileName),
             Strings.Get("app.title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (confirm != DialogResult.Yes)
         {
             return;
         }
 
-        SetBusy(true, "Yedek geri yükleniyor…");
+        SetBusy(true, Strings.Get("restore.inProgress"));
         try
         {
             var backupPath = picker.SelectedBackup.Path;
             await Task.Run(() => _registryBackup.RestoreBackup(backupPath));
-            NeonMessageBox.Show(this, "Yedek geri yüklendi.", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Get("restore.done"), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)
         {
             _logger.Error("Yedek geri yükleme hatası", ex);
-            NeonMessageBox.Show(this, $"Yedek geri yüklenemedi: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("restore.failed", ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -2701,7 +2657,7 @@ internal sealed partial class MainForm : NeonForm
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             _logger.Error("Kaydetme sırasında hata", ex);
-            NeonMessageBox.Show(this, $"Ayarlar kaydedilemedi: {ex.Message}", Strings.Get("app.title"),
+            NeonMessageBox.Show(this, Strings.Format("settings.saveFailed", ex.Message), Strings.Get("app.title"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
@@ -2710,7 +2666,7 @@ internal sealed partial class MainForm : NeonForm
         _config = toSave;
         _dirty = false;
         UpdateTitle();
-        _progressLabel.Text = "Kaydedildi ✓";
+        _progressLabel.Text = Strings.Get("saved");
     }
 
     private Dictionary<string, ExtensionMapping> CreateSparseExtensions()
@@ -2725,10 +2681,13 @@ internal sealed partial class MainForm : NeonForm
         return result;
     }
 
+    private static bool MatchesCatalogName(string? name, CatalogEntry entry) =>
+        name is not null && (name == entry.DisplayName.Tr || name == entry.DisplayName.En || name == entry.DisplayName.Zh);
+
     private static bool MatchesCatalogDefault(ExtensionMapping mapping, CatalogEntry entry) =>
         !mapping.Enabled && mapping.Kind == entry.DefaultKind &&
         string.Equals(mapping.Category, entry.Category, StringComparison.Ordinal) &&
-        (string.IsNullOrWhiteSpace(mapping.TypeName) || string.Equals(mapping.TypeName, entry.DisplayName.Tr, StringComparison.Ordinal)) &&
+        (string.IsNullOrWhiteSpace(mapping.TypeName) || MatchesCatalogName(mapping.TypeName, entry)) &&
         string.IsNullOrWhiteSpace(mapping.Interpreter) && string.IsNullOrWhiteSpace(mapping.OpenWith) &&
         (string.IsNullOrWhiteSpace(mapping.Args) || string.Equals(mapping.Args, "\"{script}\" {args}", StringComparison.Ordinal)) &&
         string.IsNullOrWhiteSpace(mapping.Icon);
@@ -2752,15 +2711,23 @@ internal sealed partial class MainForm : NeonForm
     private bool ConfirmOverwriteExternalEdit()
     {
         var answer = NeonMessageBox.Show(this,
-            "Ayar dosyası bu pencere açıkken dışarıdan değiştirildi. Kaydederseniz o değişiklikler " +
-            "bu pencerenin bildiği hâlle değiştirilir.\n\nYine de kaydedilsin mi?",
+            Strings.Get("settings.overwrite"),
             Strings.Get("app.title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
         return answer == DialogResult.Yes;
     }
 
     private void ChangeLanguage(string language)
     {
-        Strings.Language = language == "en" ? "en" : "tr";
+        Strings.Language = language;
+        // Only change generated display names. Preserve user-defined file type names verbatim.
+        foreach (var (extension, mapping) in _config.Extensions)
+        {
+            if (mapping.TypeName is not null && CatalogEntryFor(extension) is { } entry &&
+                MatchesCatalogName(mapping.TypeName, entry))
+            {
+                _config.Extensions[extension] = mapping with { TypeName = entry.DisplayName.In(Strings.Language) };
+            }
+        }
         ApplyLanguage();
         SaveAll();
     }
@@ -2784,6 +2751,7 @@ internal sealed partial class MainForm : NeonForm
         _grid.Rows.Clear();
         Strings.Apply(this);
         _categoryRailColumn.Width = CategoryRailWidth();
+        RefreshCategoryRail();
         Text = Strings.Get("app.title") + (_dirty ? " *" : string.Empty);
         _grid.Columns[ColEnabled].HeaderText = Strings.Get("enabled");
         _grid.Columns[ColExtension].HeaderText = Strings.Get("extension");
@@ -2793,7 +2761,15 @@ internal sealed partial class MainForm : NeonForm
         _grid.Columns[ColArgs].HeaderText = Strings.Get("arguments");
         _grid.Columns[ColStatus].HeaderText = Strings.Get("status");
         UpdateSearchResultLabel();
-        _captionLanguage.Text = Strings.Language == "tr" ? "TR | en" : "tr | EN";
+        _captionLanguage.Text = Strings.Language switch
+        {
+            "en" => "中文  |  [EN]  |  TR",
+            "tr" => "中文  |  EN  |  [TR]",
+            _ => "[中文]  |  EN  |  TR",
+        };
+        _searchBox.Cue = _searchBox.AccessibleName = Strings.Get("catalog.searchLabel");
+        _searchBox.AccessibleDescription = Strings.Get("catalog.searchClear");
+        _searchBox.Invalidate();
         _captionScale.Text = Strings.Get("scale.caption").Replace("{percent}", _config.UiScale.ToString(CultureInfo.InvariantCulture));
         _captionSponsor.Text = Strings.Get("sig.support");
         _captionHelp.Text = Strings.Get("caption.help");
@@ -2836,7 +2812,7 @@ internal sealed partial class MainForm : NeonForm
             _ => Palette.Warning,
         };
         _captionUpdate.Text = stage == UpdateStage.Downloading
-            ? Strings.Get("update.label") + " %" + Math.Floor(_updates!.Percent).ToString(CultureInfo.InvariantCulture)
+            ? Strings.Get("update.label") + " " + Strings.Get("update.percent").Replace("{percent}", Math.Floor(_updates!.Percent).ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)
             : Strings.Get("update.label");
         RefreshCaptionItems();
     }
@@ -2899,7 +2875,7 @@ internal sealed partial class MainForm : NeonForm
         }
 
         var result = NeonMessageBox.Show(this,
-            "Kaydedilmemiş değişiklikler var. Kapatmadan önce kaydetmek ister misiniz?",
+            Strings.Get("settings.unsaved"),
             Strings.Get("app.title"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
         if (result == DialogResult.Cancel)
@@ -2956,29 +2932,25 @@ internal sealed partial class MainForm : NeonForm
 
         else if (pending == 0)
         {
-            _statusLabel.Text = Strings.Language == "en"
-                ? $"Runly installed ✅ — {bound} extensions bound"
-                : $"Runly kurulu ✅ — {bound} uzantı bağlı";
+            _statusLabel.Text = Strings.Format("status.installed", bound);
             _statusLabel.ForeColor = Palette.Success;
         }
         else
         {
-            _statusLabel.Text = Strings.Language == "en"
-                ? $"Runly installed ⚠ — {bound} extensions bound, {pending} awaiting Windows approval"
-                : $"Runly kurulu ⚠ — {bound} uzantı bağlı, {pending} uzantı Windows onayı bekliyor";
+            _statusLabel.Text = Strings.Format("status.pending", bound, pending);
             _statusLabel.ForeColor = NeedsChoiceFore;
         }
 
         _captionStatus.Dot = bound + pending == 0 ? Palette.TextHint : Palette.Success;
         _captionStatus.Text = bound + pending == 0 ? Strings.Get("notInstalled") : Strings.Get("installed");
 
-        var exeFullText = missingLauncher is null ? exePath : $"{missingLauncher} (bulunamadı)";
+        var exeFullText = missingLauncher is null ? exePath : Strings.Format("status.missing", missingLauncher);
         _exePathLabel.Text = ShortenPathMiddle(exeFullText, 42);
         _statusTip.SetToolTip(_exePathLabel, exeFullText);
 
         _captionVersion.Text = "v" + GetVersionText(exePath).TrimStart('v');
 
-        var configFullText = "config: " + _configStore.ConfigPath;
+        var configFullText = Strings.Get("status.config") + _configStore.ConfigPath;
         _configPathLink.Text = ShortenPathMiddle(configFullText, 42);
         _statusTip.SetToolTip(_configPathLink, configFullText);
 
@@ -3023,7 +2995,18 @@ internal sealed partial class MainForm : NeonForm
             // Fall through to the assembly version below.
         }
 
-        return typeof(MainForm).Assembly.GetName().Version?.ToString() ?? "bilinmiyor";
+        return typeof(MainForm).Assembly.GetName().Version?.ToString() ?? Strings.Get("status.unknown");
+    }
+
+    private static void OpenHelp()
+    {
+        var localHelp = Path.Combine(AppContext.BaseDirectory, "README.zh-CN.html");
+        OpenUrl(Strings.Language switch
+        {
+            "zh" when File.Exists(localHelp) => localHelp,
+            "tr" => Palette.ReadmeUrlTr,
+            _ => Palette.ReadmeUrlEn,
+        });
     }
 
     private static void OpenUrl(string url) =>

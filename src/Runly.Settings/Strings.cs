@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using Runly.Core;
 
 namespace Runly.Settings;
 
@@ -15,7 +16,14 @@ internal static class Strings
     /// <summary>Source text to key. Built once so a language switch is a lookup, not a scan.</summary>
     private static readonly Dictionary<string, string> KeyByText = BuildReverseIndex();
 
-    public static string Language { get; set; } = SourceLanguage;
+    public static string Language
+    {
+        get => UiLanguage.Current;
+        set => UiLanguage.Current = value;
+    }
+
+    public static string Format(string key, params object?[] values) =>
+        string.Format(System.Globalization.CultureInfo.CurrentCulture, Get(key), values);
 
     public static string Get(string key) =>
         Catalogs.TryGetValue(Language, out var catalog) && catalog.TryGetValue(key, out var value)
@@ -36,14 +44,14 @@ internal static class Strings
 
     public static void Apply(Control root)
     {
-        // A RichTextBox holds rendered runs (bold, mono, renk-2 code spans), not a translatable
-        // caption. Assigning .Text here would flatten every run back to plain body text.
-        if (root is RichTextBox)
+        // Never translate user input, selected paths, or the formatted runs of a RichTextBox.
+        if (root is TextBoxBase or ListControl)
         {
             return;
         }
 
-        root.Text = Translate(root.Text);
+        root.Text = root is Label { Tag: string key } && Catalogs[SourceLanguage].ContainsKey(key)
+            ? Get(key) : Translate(root.Text);
         if (root is NeonGroupPanel group) group.Title = Translate(group.Title);
         if (root is DataGridView grid)
         {
@@ -86,7 +94,7 @@ internal static class Strings
 
         if (!catalogs.ContainsKey(SourceLanguage))
         {
-            throw new InvalidOperationException($"locale/{SourceLanguage}.json gömülü kaynaklarda bulunamadı.");
+            throw new InvalidOperationException(UiLanguage.Pick($"locale/{SourceLanguage}.json gömülü kaynaklarda bulunamadı.", $"未找到内嵌的语言文件 locale/{SourceLanguage}.json。"));
         }
 
         return catalogs;

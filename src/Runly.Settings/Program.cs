@@ -14,6 +14,7 @@ internal static class Program
 
         var configStore = new ConfigStore();
         var config = configStore.Load();
+        Strings.Language = config.Language;
         UiScale.Set(config.UiScale);
 
         // Must run before any window exists, otherwise Win32 scrollbars stay light.
@@ -24,7 +25,7 @@ internal static class Program
 
         Application.ThreadException += (_, e) => ReportUnhandled(logger, e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-            ReportUnhandled(logger, e.ExceptionObject as Exception ?? new Exception("Bilinmeyen istisna."));
+            ReportUnhandled(logger, e.ExceptionObject as Exception ?? new Exception(Strings.Get("runtime.unknownError")));
 
         var trustStore = new TrustStoreService(null, logger);
         trustStore.Load();
@@ -67,9 +68,8 @@ internal static class Program
         logger.Error("Beklenmeyen istisna", exception);
 
         NeonMessageBox.Show(
-            $"Beklenmeyen bir hata oluştu ve uygulama devam edemiyor:\n\n{exception.Message}\n\n" +
-            "Ayrıntılar günlük dosyasına yazıldı.",
-            Runly.Core.Shell.RunlyRegistryLayout.ApplicationName + " Ayarları — Hata",
+            Strings.Get("runtime.unhandled").Replace("{error}", exception.Message, StringComparison.Ordinal),
+            Strings.Get("app.title") + " — " + Strings.Get("error"),
             MessageBoxButtons.OK,
             MessageBoxIcon.Error);
     }

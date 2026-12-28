@@ -108,7 +108,7 @@ public static class FileLockInspector
         return new FileLockHolder
         {
             ProcessId = id,
-            Name = string.IsNullOrWhiteSpace(name) ? "(bilinmeyen süreç)" : name,
+            Name = string.IsNullOrWhiteSpace(name) ? UiLanguage.Pick("(bilinmeyen süreç)", "（未知进程）") : name,
             ExecutablePath = executablePath,
             StartedAt = ToDateTime(info.Process.ProcessStartTime),
         };

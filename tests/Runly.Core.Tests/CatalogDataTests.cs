@@ -1,10 +1,14 @@
 ﻿using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace Runly.Core.Tests;
 
 /// <summary>Validates the Settings extension catalog as product data.</summary>
-public sealed class CatalogDataTests
+public sealed partial class CatalogDataTests
 {
+    [GeneratedRegex(@"\b[a-zA-Z0-9]+\.(?:exe|dll)\b")]
+    private static partial Regex HostName();
+
     private static readonly HashSet<string> Categories =
     ["scripts", "code", "text", "data", "web", "images", "audio", "video", "archive", "office", "design", "fonts", "locked", "special"];
 
@@ -42,6 +46,11 @@ public sealed class CatalogDataTests
             Assert.Contains(category!, Categories);
             Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("displayName").GetProperty("tr").GetString()));
             Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("displayName").GetProperty("en").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("displayName").GetProperty("zh").GetString()));
+            if (entry.TryGetProperty("riskNote", out var riskNote))
+            {
+                Assert.False(string.IsNullOrWhiteSpace(riskNote.GetProperty("zh").GetString()));
+            }
             if (blocked)
             {
                 Assert.Equal("locked", category);
@@ -70,9 +79,25 @@ public sealed class CatalogDataTests
 
             // The host name is the one thing the reader can verify for themselves with assoc/ftype,
             // so a note that omits it fails the point of having a note at all.
-            foreach (var language in new[] { "tr", "en" })
+            foreach (var language in new[] { "tr", "en", "zh" })
             {
                 Assert.Contains(".exe", riskNote.GetProperty(language).GetString()!, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+    }
+
+    [Fact]
+    public void Catalog_ChineseRiskNotesPreserveTechnicalHostNames()
+    {
+        using var document = LoadCatalog();
+        foreach (var entry in document.RootElement.EnumerateArray())
+        {
+            if (!entry.TryGetProperty("riskNote", out var riskNote)) continue;
+            var source = riskNote.GetProperty("en").GetString()!;
+            var chinese = riskNote.GetProperty("zh").GetString()!;
+            foreach (Match host in HostName().Matches(source))
+            {
+                Assert.Contains(host.Value, chinese, StringComparison.Ordinal);
             }
         }
     }
@@ -95,7 +120,7 @@ public sealed class CatalogDataTests
             foreach (var field in new[] { "displayName", "riskNote" })
             {
                 if (!entry.TryGetProperty(field, out var block)) continue;
-                foreach (var language in new[] { "tr", "en" })
+                foreach (var language in new[] { "tr", "en", "zh" })
                 {
                     var text = block.GetProperty(language).GetString() ?? string.Empty;
                     Assert.DoesNotContain('Ã', text);

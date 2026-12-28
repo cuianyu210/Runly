@@ -133,7 +133,7 @@ public sealed class ContextMenuScanner
             .Where(g => g.Clsids.Count > 0)
             .Select(g => g.ToItem(extensions))
             .Select(i => i.Id == "group:defender" && defenderOff
-                ? i with { Recommended = true, Note = "Defender'ın gerçek zamanlı koruması kapalı; bu girdi iş görmüyor." }
+                ? i with { Recommended = true, Note = UiLanguage.Pick("Defender'ın gerçek zamanlı koruması kapalı; bu girdi iş görmüyor.", "Microsoft Defender 实时保护已关闭，此菜单项暂不起作用。") }
                 : i);
 
         return statics.Concat(blocked)
@@ -350,7 +350,7 @@ public sealed class ContextMenuScanner
                     groups[groupId] = group;
                 }
 
-                group.Add(clsid, everyFile ? null : fileTypes.Select(t => t.ToLowerInvariant()).ToList(), "Paket: " + identity);
+                group.Add(clsid, everyFile ? null : fileTypes.Select(t => t.ToLowerInvariant()).ToList(), UiLanguage.Pick("Paket: ", "应用包：") + identity);
             }
         }
     }
@@ -471,7 +471,17 @@ public sealed class ContextMenuScanner
         public ContextMenuItem ToItem(IReadOnlyCollection<string> runExtensions) => new()
         {
             Id = id,
-            Label = label,
+            Label = UiLanguage.IsChinese ? id switch
+            {
+                "group:notepad++" => "用 Notepad++ 编辑",
+                "group:windows-notepad" => "用记事本编辑",
+                "group:idle" => "用 IDLE 编辑",
+                "group:defender" => "使用 Microsoft Defender 扫描",
+                "group:file-locksmith" => "使用 File Locksmith 解锁",
+                "group:powertoys-rename" => "使用 PowerRename 重命名",
+                "group:powertoys-resize" => "调整图片大小",
+                _ => label,
+            } : label,
             Method = MenuHideMethod.Blocked,
             Source = string.Join(" · ", _sources),
             Extensions = _extensions,

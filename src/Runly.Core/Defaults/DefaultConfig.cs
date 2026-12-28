@@ -15,7 +15,6 @@ public static class DefaultConfig
     public static RunlyConfig Create() => new()
     {
         Version = RunlyConfig.CurrentVersion,
-        Language = "tr",
         SecurityMode = SecurityMode.TrustOnFirstUse,
         KeepWindowOpen = KeepWindowMode.OnError,
         EditorCommand = DefaultEditorCommand,

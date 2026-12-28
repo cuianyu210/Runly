@@ -12,6 +12,7 @@ public static class EditorName
     public static string EditVerbLabel(string? editorCommand)
     {
         var name = Describe(editorCommand);
+        if (UiLanguage.IsChinese) return name is null ? "用 Runly 编辑" : $"用 Runly 编辑（{name}）";
         return name is null ? "Runly ile düzenle" : $"Runly ile düzenle ({name})";
     }
 
